@@ -1,0 +1,204 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Apon Super Shop — বাসায় বাসায় গ্রোসারি ডেলিভারি</title>
+<meta name="theme-color" content="#0a7a42"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Apon Super Shop"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Apon Super Shop","short_name":"Apon Shop","start_url":".","display":"standalone","background_color":"%23ffffff","theme_color":"%230a7a42","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%230a7a42%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2755%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3EA%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f4f8f5;color:#14201a;padding-bottom:76px}
+header{background:linear-gradient(135deg,#0a7a42,#065c31);color:#fff;padding:16px;position:sticky;top:0;z-index:5;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+.brand{font-size:22px;font-weight:900}.tag{opacity:.9;font-size:13px;margin-top:2px}
+.search{width:100%;padding:12px 16px;border:0;border-radius:999px;margin-top:12px;font-size:16px;outline:none}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#fff;position:sticky;top:118px;z-index:4}
+.cat{flex:none;padding:8px 16px;border-radius:999px;background:#e8f3ec;border:0;font-weight:700;cursor:pointer;font-size:14px}
+.cat.on{background:#0a7a42;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px;max-width:900px;margin:auto}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.emoji{font-size:44px;text-align:center;padding:10px 0}
+.name{font-weight:700;font-size:15px;min-height:38px}.unit{color:#777;font-size:12px}
+.price{font-size:18px;font-weight:900;color:#0a7a42;margin:6px 0}
+.add{width:100%;background:#0a7a42;color:#fff;border:0;padding:10px;border-radius:10px;font-weight:800;cursor:pointer}
+.add:disabled{background:#ccc}
+.qty{display:flex;align-items:center;justify-content:space-between;background:#e8f3ec;border-radius:10px;padding:4px}
+.qty button{width:36px;height:36px;border:0;border-radius:8px;background:#0a7a42;color:#fff;font-size:18px;font-weight:900;cursor:pointer}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -2px 16px rgba(0,0,0,.12);z-index:6}
+.bottom button{flex:1;background:none;border:0;padding:10px 4px;font-size:12px;font-weight:700;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;overflow:auto;padding:14px}
+.sheet{background:#fff;max-width:560px;margin:20px auto;border-radius:20px;padding:20px}
+input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
+.btn{width:100%;background:#0a7a42;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer;margin-top:10px}
+.btn2{background:#eef3f0;color:#14201a}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}
+.close{float:right;background:#eee;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:700}
+.note{color:#888;font-size:12px;text-align:center;padding:8px}
+.admin-item{border:1px solid #eee;border-radius:12px;padding:10px;margin:8px 0}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}header{padding-top:calc(16px + env(safe-area-inset-top));padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}.bottom{padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}.modal{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(14px + env(safe-area-inset-bottom))}#iosBanner{display:none;position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));background:#14201a;color:#fff;border-radius:16px;padding:14px 16px;z-index:60;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:14px;line-height:1.5}#iosBanner b{color:#7ee2a8}#iosBanner button{float:right;background:#0a7a42;color:#fff;border:0;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer}</style></head><body>
+<div id="loginScreen" style="position:fixed;inset:0;background:linear-gradient(160deg,#0a7a42,#043d22);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px">
+<div style="background:#fff;border-radius:24px;padding:26px;max-width:420px;width:100%">
+<div style="text-align:center;font-size:52px">🛒</div>
+<h1 style="text-align:center;margin:6px 0 2px">Apon Super Shop</h1>
+<p style="text-align:center;color:#666;margin:0 0 18px">বাসায় বাসায় গ্রোসারি ডেলিভারি</p>
+<div id="loginBox">
+<input id="lemail" type="email" placeholder="ইমেইল" autocomplete="email">
+<input id="lname" placeholder="আপনার নাম" autocomplete="name">
+<input id="lmobile" placeholder="মোবাইল নম্বর" inputmode="tel" autocomplete="tel">
+<button class="btn" onclick="doLogin()">ঢুকুন</button>
+</div>
+<div id="loginMsg" style="color:#d33;font-weight:700;text-align:center;margin-top:8px"></div>
+</div></div>
+<header><div class="brand">🛒 Apon Super Shop</div><div class="tag">বাসায় বাসায় গ্রোসারি ডেলিভারি</div><div id="userLine" style="margin-top:6px;font-weight:700"></div><button onclick="logout()" style="background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:999px;padding:5px 14px;margin-top:6px;cursor:pointer;font-weight:700">Logout</button>
+<input class="search" id="q" placeholder="পণ্য খুঁজুন… যেমন: চাল, ডিম, তেল"></header>
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+<div class="note">নমুনা পণ্য ও দাম — Admin panel থেকে বদলানো যাবে</div>
+<nav class="bottom">
+<button onclick="window.scrollTo(0,0)">🏠<br>হোম</button>
+<button onclick="openCart()">🛒<br>কার্ট (<span id="cc">0</span>)</button>
+<button id="myOrdersBtn" onclick="openMyOrders()">📦<br>আমার অর্ডার</button><button id="adminBtn" onclick="openAdmin()">⚙️<br>Dashboard</button>
+</nav>
+<div class="modal" id="cartModal"><div class="sheet"><button class="close" onclick="hide('cartModal')">✕</button>
+<h2>আপনার কার্ট</h2><div id="cartList"></div>
+<div class="row"><span>ডেলিভারি চার্জ</span><b>৳<span id="del">60</span></b></div>
+<div class="row"><b>মোট</b><b>৳<span id="tot">0</span></b></div>
+<h3>অর্ডারের তথ্য</h3>
+<input id="cname" placeholder="আপনার নাম"><input id="cmobile" placeholder="মোবাইল নম্বর" inputmode="tel">
+<input id="caddr" placeholder="বাসার ঠিকানা (বাসা/রোড/এলাকা)">
+<button class="btn" onclick="placeOrder()">অর্ডার করুন</button>
+<div id="orderMsg" style="margin-top:10px;font-weight:700;color:#0a7a42"></div></div></div>
+<div class="modal" id="adminModal"><div class="sheet"><button class="close" onclick="hide('adminModal')">✕</button>
+<h2>দোকানদার Dashboard</h2><div id="dashStats"></div><h3>অর্ডারসমূহ</h3><div id="adminOrders"></div><h3>স্টক কম / নেই</h3><div id="lowStock"></div><h3>Delivery Settings</h3><label>Delivery charge (৳)<input id="delCharge" type="number"></label><label>Free delivery above (৳)<input id="freeAbove" type="number"></label><button class="btn" onclick="saveSettings()">Settings Save করুন</button>
+<div id="adminBody">
+<button class="btn btn2" onclick="hide('adminModal')">🛒 Shop দেখুন</button>
+<h3>Authorized Admin Email</h3>
+<p style="color:#666;font-size:13px;margin:4px 0">এই email গুলো দিয়ে login করলেই automatic Admin হিসেবে ঢুকবে।</p>
+<input id="adminEmailInput" type="email" placeholder="নতুন admin email">
+<button class="btn" onclick="addAdminEmail()">Admin Email যোগ করুন</button>
+<div id="adminEmailList"></div>
+<h3>নতুন পণ্য যোগ করুন</h3>
+<input id="pname" placeholder="পণ্যের নাম"><input id="pprice" type="number" placeholder="দাম (৳)">
+<input id="punit" placeholder="পরিমাণ (যেমন: ১ কেজি)"><input id="pemoji" placeholder="Emoji (যেমন: 🍚)">
+<select id="pcat"></select>
+<button class="btn" onclick="addProduct()">যোগ করুন</button>
+<h3>সব পণ্য</h3><div id="adminList"></div>
+<button class="btn btn2" onclick="resetData()">নমুনা ডাটায় ফিরুন</button>
+</div></div></div>
+<div class="modal" id="myOrdersModal"><div class="sheet"><button class="close" onclick="hide('myOrdersModal')">✕</button><h2>আমার অর্ডার</h2><div id="myOrdersList"></div></div></div>
+<script>
+const CATS=['সব','চাল-ডাল','তেল-মসলা','সবজি','মাছ-মাংস','দুধ-ডিম','নিত্যপ্রয়োজনীয়'];
+const SAMPLE=[
+{id:1,name:'মিনিকেট চাল',price:72,unit:'১ কেজি',emoji:'🍚',cat:'চাল-ডাল',stock:true},
+{id:2,name:'মসুর ডাল',price:145,unit:'১ কেজি',emoji:'🫘',cat:'চাল-ডাল',stock:true},
+{id:3,name:'আটা',price:55,unit:'১ কেজি',emoji:'🌾',cat:'চাল-ডাল',stock:true},
+{id:4,name:'সয়াবিন তেল',price:175,unit:'১ লিটার',emoji:'🫙',cat:'তেল-মসলা',stock:true},
+{id:5,name:'হলুদ গুঁড়া',price:60,unit:'২০০ গ্রাম',emoji:'🧂',cat:'তেল-মসলা',stock:true},
+{id:6,name:'পেঁয়াজ',price:90,unit:'১ কেজি',emoji:'🧅',cat:'সবজি',stock:true},
+{id:7,name:'আলু',price:45,unit:'১ কেজি',emoji:'🥔',cat:'সবজি',stock:true},
+{id:8,name:'টমেটো',price:80,unit:'১ কেজি',emoji:'🍅',cat:'সবজি',stock:true},
+{id:9,name:'রুই মাছ',price:380,unit:'১ কেজি',emoji:'🐟',cat:'মাছ-মাংস',stock:true},
+{id:10,name:'ব্রয়লার মুরগি',price:220,unit:'১ কেজি',emoji:'🍗',cat:'মাছ-মাংস',stock:true},
+{id:11,name:'গরুর মাংস',price:780,unit:'১ কেজি',emoji:'🥩',cat:'মাছ-মাংস',stock:false},
+{id:12,name:'ডিম',price:150,unit:'১ ডজন',emoji:'🥚',cat:'দুধ-ডিম',stock:true},
+{id:13,name:'তরল দুধ',price:90,unit:'১ লিটার',emoji:'🥛',cat:'দুধ-ডিম',stock:true},
+{id:14,name:'চিনি',price:140,unit:'১ কেজি',emoji:'🍬',cat:'নিত্যপ্রয়োজনীয়',stock:true},
+{id:15,name:'লবণ',price:42,unit:'১ কেজি',emoji:'🧂',cat:'নিত্যপ্রয়োজনীয়',stock:true},
+{id:16,name:'সাবান',price:55,unit:'১টি',emoji:'🧼',cat:'নিত্যপ্রয়োজনীয়',stock:true}];
+let products=JSON.parse(localStorage.getItem('apon_products')||'null')||JSON.parse(JSON.stringify(SAMPLE));
+let cart=JSON.parse(localStorage.getItem('apon_cart')||'{}');
+let curCat='সব';
+let settings=JSON.parse(localStorage.getItem('apon_settings')||'null')||{deliveryCharge:60,freeAbove:1000};
+function getOrders(){return JSON.parse(localStorage.getItem('apon_orders')||'[]')}
+function saveOrders(o){localStorage.setItem('apon_orders',JSON.stringify(o))}
+function save(){localStorage.setItem('apon_products',JSON.stringify(products));localStorage.setItem('apon_cart',JSON.stringify(cart))}
+function hide(id){document.getElementById(id).style.display='none'}
+function show(id){document.getElementById(id).style.display='block'}
+function renderCats(){document.getElementById('cats').innerHTML=CATS.map(c=>'<button class="cat'+(c===curCat?' on':'')+'" onclick="setCat(\''+c+'\')">'+c+'</button>').join('');
+document.getElementById('pcat').innerHTML=CATS.slice(1).map(c=>'<option>'+c+'</option>').join('')}
+function setCat(c){curCat=c;renderCats();render()}
+function render(){const q=document.getElementById('q').value.trim();
+const list=products.filter(p=>(curCat==='সব'||p.cat===curCat)&&(!q||p.name.includes(q)));
+document.getElementById('grid').innerHTML=list.length?list.map(p=>{const n=cart[p.id]||0;
+return '<div class="card"><div class="emoji">'+p.emoji+'</div><div class="name">'+p.name+'</div><div class="unit">'+p.unit+'</div><div class="price">৳'+p.price+'</div>'+
+(!p.stock?'<button class="add" disabled>স্টক নেই</button>':n===0?'<button class="add" onclick="chg('+p.id+',1)">কার্টে যোগ করুন</button>':
+'<div class="qty"><button onclick="chg('+p.id+',-1)">−</button><b>'+n+'</b><button onclick="chg('+p.id+',1)">+</button></div>')+'</div>'}).join('')
+:'<div style="grid-column:1/-1;text-align:center;padding:30px">কোনো পণ্য পাওয়া যায়নি</div>';
+document.getElementById('cc').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();render()}
+document.getElementById('q').addEventListener('input',render);
+function openCart(){const items=Object.entries(cart).map(([id,n])=>({p:products.find(x=>x.id==id),n})).filter(x=>x.p);
+const sub=items.reduce((a,x)=>a+x.p.price*x.n,0);const del=items.length?(settings.freeAbove&&sub>=settings.freeAbove?0:settings.deliveryCharge):0;
+document.getElementById('cartList').innerHTML=items.length?items.map(x=>'<div class="row"><span>'+x.p.emoji+' '+x.p.name+' × '+x.n+'</span><b>৳'+(x.p.price*x.n)+'</b></div>').join(''):'<p>কার্ট খালি</p>';
+document.getElementById('del').textContent=del;document.getElementById('tot').textContent=sub+del;show('cartModal')}
+function placeOrder(){const name=document.getElementById('cname').value.trim(),mob=document.getElementById('cmobile').value.trim(),addr=document.getElementById('caddr').value.trim();
+if(!Object.keys(cart).length)return alert('কার্টে পণ্য যোগ করুন');
+if(!name||!mob||!addr)return alert('নাম, মোবাইল ও ঠিকানা দিন');
+const orders=JSON.parse(localStorage.getItem('apon_orders')||'[]');
+const items=Object.entries(cart).map(([id,n])=>{const p=products.find(x=>x.id==id);return p?{id:p.id,name:p.name,emoji:p.emoji,price:p.price,n}:null}).filter(Boolean);orders.push({id:Date.now(),name,mob,addr,email:session?session.email:'',items,cart,total:+document.getElementById('tot').textContent,status:'pending',at:new Date().toISOString()});
+localStorage.setItem('apon_orders',JSON.stringify(orders));cart={};save();render();
+document.getElementById('orderMsg').textContent='✅ ধন্যবাদ '+name+'! অর্ডার নেওয়া হয়েছে। শীঘ্রই ফোনে নিশ্চিত করা হবে।';
+document.getElementById('cartList').innerHTML='<p>কার্ট খালি</p>';document.getElementById('tot').textContent='0';document.getElementById('del').textContent='0'}
+function openAdmin(){if(!session||session.role!=='admin')return;show('adminModal');renderAdmin()}
+function saveSettings(){settings.deliveryCharge=+document.getElementById('delCharge').value||0;settings.freeAbove=+document.getElementById('freeAbove').value||0;localStorage.setItem('apon_settings',JSON.stringify(settings));alert('Save হয়েছে')}
+function setOrderStatus(id,st){const o=getOrders();const x=o.find(y=>y.id===id);if(x){x.status=st;saveOrders(o);renderAdmin()}}
+function orderItemsText(o){if(o.items)return o.items.map(i=>i.emoji+' '+i.name+' × '+i.n).join(', ');return Object.entries(o.cart||{}).map(([id,n])=>{const p=products.find(x=>x.id==id);return (p?p.name:id)+' × '+n}).join(', ')}
+function openMyOrders(){const mine=getOrders().filter(o=>session&&(o.email===session.email||o.mob===session.mob));document.getElementById('myOrdersList').innerHTML=mine.length?mine.slice().reverse().map(o=>'<div class="admin-item"><b>৳'+o.total+'</b> — '+(o.status==='delivered'?'✅ Delivered':'⏳ Pending')+'<br>'+orderItemsText(o)+'<br><span class="unit">'+new Date(o.at).toLocaleString()+'<br>'+o.addr+'</span></div>').join(''):'<p>এখনো কোনো অর্ডার নেই</p>';show('myOrdersModal')}
+function renderAdmin(){renderAdminEmails();const orders=getOrders();const sales=orders.filter(o=>o.status==='delivered').reduce((a,o)=>a+(+o.total||0),0);const pending=orders.filter(o=>o.status!=='delivered').length;
+document.getElementById('dashStats').innerHTML='<div class="row"><span>মোট অর্ডার</span><b>'+orders.length+'</b></div><div class="row"><span>Pending অর্ডার</span><b>'+pending+'</b></div><div class="row"><span>Delivered বিক্রি</span><b>৳'+sales+'</b></div><div class="row"><span>মোট পণ্য</span><b>'+products.length+'</b></div>';
+document.getElementById('adminOrders').innerHTML=orders.length?orders.slice().reverse().map(o=>'<div class="admin-item"><b>'+o.name+'</b> ('+o.mob+')<br>'+o.addr+'<br>'+orderItemsText(o)+'<br><b>৳'+o.total+'</b> — '+(o.status==='delivered'?'✅ Delivered':'⏳ Pending')+'<br><span class="unit">'+new Date(o.at).toLocaleString()+'</span><br>'+(o.status==='delivered'?'<button class="btn btn2" onclick="setOrderStatus('+o.id+',\'pending\')">Pending করুন</button>':'<button class="btn" onclick="setOrderStatus('+o.id+',\'delivered\')">Delivered করুন</button>')+'</div>').join(''):'<p>কোনো অর্ডার নেই</p>';
+const low=products.filter(p=>!p.stock);document.getElementById('lowStock').innerHTML=low.length?low.map(p=>'<div class="row"><span>'+p.emoji+' '+p.name+'</span><b style="color:#d33">স্টক নেই</b></div>').join(''):'<p>সব পণ্যে স্টক আছে</p>';
+document.getElementById('delCharge').value=settings.deliveryCharge;document.getElementById('freeAbove').value=settings.freeAbove;document.getElementById('adminList').innerHTML=products.map(p=>
+'<div class="admin-item"><b>'+p.emoji+' '+p.name+'</b> ('+p.cat+')<br>দাম ৳<input type="number" value="'+p.price+'" style="width:110px;display:inline-block" onchange="editPrice('+p.id+',this.value)"> '+
+'<label><input type="checkbox" style="width:auto" '+(p.stock?'checked':'')+' onchange="toggleStock('+p.id+')"> স্টক আছে</label> '+
+'<button onclick="delProduct('+p.id+')" style="background:#d33;color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer">মুছুন</button></div>').join('')}
+function addProduct(){const name=document.getElementById('pname').value.trim(),price=+document.getElementById('pprice').value;
+if(!name||!price)return alert('নাম ও দাম দিন');
+products.push({id:Date.now(),name,price,unit:document.getElementById('punit').value||'১টি',emoji:document.getElementById('pemoji').value||'🛒',cat:document.getElementById('pcat').value,stock:true});
+save();render();renderAdmin();alert('যোগ হয়েছে')}
+function editPrice(id,v){const p=products.find(x=>x.id===id);p.price=+v||p.price;save();render()}
+function toggleStock(id){const p=products.find(x=>x.id===id);p.stock=!p.stock;save();render()}
+function delProduct(id){if(confirm('মুছে ফেলবেন?')){products=products.filter(x=>x.id!==id);save();render();renderAdmin()}}
+function resetData(){if(confirm('নমুনা ডাটায় ফিরবেন?')){products=JSON.parse(JSON.stringify(SAMPLE));save();render();renderAdmin()}}
+
+const DEFAULT_ADMIN_EMAILS=['rahatfoysalmirza@gmail.com'];
+function normalizeEmail(e){return String(e||'').trim().toLowerCase()}
+function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)}
+let adminEmails;
+try{adminEmails=JSON.parse(localStorage.getItem('apon_admin_emails')||'null')}catch(e){adminEmails=null}
+if(!Array.isArray(adminEmails))adminEmails=[...DEFAULT_ADMIN_EMAILS];
+adminEmails=[...new Set(adminEmails.map(normalizeEmail).filter(validEmail))];
+if(!adminEmails.length)adminEmails=[...DEFAULT_ADMIN_EMAILS];
+localStorage.setItem('apon_admin_emails',JSON.stringify(adminEmails));
+function saveAdminEmails(){localStorage.setItem('apon_admin_emails',JSON.stringify(adminEmails))}
+function isAdminEmail(email){return adminEmails.includes(normalizeEmail(email))}
+function escapeHtml(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderAdminEmails(){const el=document.getElementById('adminEmailList');if(!el)return;
+el.innerHTML=adminEmails.map((email,i)=>'<div class="admin-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="word-break:break-all">⚙️ '+escapeHtml(email)+(session&&session.email===email?' (আপনি)':'')+'</span><button onclick="removeAdminEmail('+i+')" style="background:#d33;color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;flex:none">মুছুন</button></div>').join('')}
+function addAdminEmail(){if(!session||session.role!=='admin')return;
+const input=document.getElementById('adminEmailInput'),email=normalizeEmail(input.value);
+if(!validEmail(email))return alert('সঠিক email দিন');
+if(adminEmails.includes(email))return alert('এই email আগেই আছে');
+adminEmails.push(email);saveAdminEmails();input.value='';renderAdminEmails();alert('Admin email যোগ হয়েছে')}
+function removeAdminEmail(i){if(!session||session.role!=='admin')return;
+const email=adminEmails[i];if(!email)return;
+if(email===session.email)return alert('নিজের admin email মুছতে পারবেন না');
+if(adminEmails.length<=1)return alert('অন্তত একজন admin থাকতে হবে');
+if(!confirm(email+' admin থেকে মুছে ফেলবেন?'))return;
+adminEmails.splice(i,1);saveAdminEmails();renderAdminEmails()}
+let session=JSON.parse(localStorage.getItem('apon_session')||'null');
+if(session&&session.email){session.email=normalizeEmail(session.email);session.role=isAdminEmail(session.email)?'admin':'customer';localStorage.setItem('apon_session',JSON.stringify(session))}else{session=null;localStorage.removeItem('apon_session')}
+localStorage.removeItem('apon_admin_pass');
+function doLogin(){const email=document.getElementById('lemail').value.trim().toLowerCase(),name=document.getElementById('lname').value.trim(),mob=document.getElementById('lmobile').value.trim();
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!name||!mob){document.getElementById('loginMsg').textContent='সঠিক ইমেইল, নাম ও মোবাইল নম্বর দিন';return}
+session={role:isAdminEmail(email)?'admin':'customer',email,name,mob};localStorage.setItem('apon_session',JSON.stringify(session));enterApp();if(session.role==='admin')openAdmin()}
+function enterApp(){document.getElementById('loginScreen').style.display='none';
+document.getElementById('userLine').textContent=session.role==='admin'?'⚙️ Admin — '+session.name:'👋 স্বাগতম, '+session.name;
+document.getElementById('adminBtn').style.display=session.role==='admin'?'':'none';document.getElementById('myOrdersBtn').style.display=session.role==='customer'?'':'none';if(session.role!=='admin'){const am=document.getElementById('adminModal');if(am)am.remove()}
+document.getElementById('cname').value=session.name;document.getElementById('cmobile').value=session.mob}
+function logout(){session=null;localStorage.removeItem('apon_session');location.reload()}
+renderCats();render();
+if(session)enterApp();
+if('serviceWorker' in navigator){const sw="self.addEventListener('fetch',e=>{})";navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw],{type:'text/javascript'}))).catch(()=>{})}
+</script><div id="iosBanner"><button onclick="dismissIos()">ঠিক আছে</button>📱 <b>iPhone-এ app হিসেবে বসান:</b><br>নিচের <b>Share</b> বাটনে (⬆️) চাপুন → <b>Add to Home Screen</b> → <b>Add</b>। তাহলেই home screen থেকে app-এর মতো খুলবে।</div>
+<script>
+function dismissIos(){document.getElementById('iosBanner').style.display='none';try{localStorage.setItem('apon_ios_banner','1')}catch(e){}}
+(function(){var ua=navigator.userAgent||'';var isIOS=/iPhone|iPad|iPod/.test(ua);var isSafari=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS/.test(ua);var standalone=window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;var seen=false;try{seen=localStorage.getItem('apon_ios_banner')==='1'}catch(e){}if(isIOS&&isSafari&&!standalone&&!seen){setTimeout(function(){document.getElementById('iosBanner').style.display='block'},1200)}})();
+</script>
+</body></html>
