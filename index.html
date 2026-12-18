@@ -65,7 +65,12 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}header{padding-top:
 <button class="btn" onclick="placeOrder()">অর্ডার করুন</button>
 <div id="orderMsg" style="margin-top:10px;font-weight:700;color:#0a7a42"></div></div></div>
 <div class="modal" id="adminModal"><div class="sheet"><button class="close" onclick="hide('adminModal')">✕</button>
-<h2>দোকানদার Dashboard</h2><div id="dashStats"></div><h3>অর্ডারসমূহ</h3><div id="adminOrders"></div><h3>স্টক কম / নেই</h3><div id="lowStock"></div><h3>Delivery Settings</h3><label>Delivery charge (৳)<input id="delCharge" type="number"></label><label>Free delivery above (৳)<input id="freeAbove" type="number"></label><button class="btn" onclick="saveSettings()">Settings Save করুন</button>
+<h2>দোকানদার Dashboard</h2><div id="dashStats"></div><h3>📒 দোকানের হিসাব</h3><div id="ledgerStats"></div>
+<select id="ledType"><option value="sale">বিক্রি (নগদ)</option><option value="purchase">পণ্য কেনা</option><option value="expense">খরচ (ভাড়া/পরিবহন/অন্যান্য)</option><option value="due_out">বাকি দিলাম</option><option value="due_in">বাকি পেলাম</option></select>
+<input id="ledAmount" type="number" placeholder="টাকার পরিমাণ (৳)"><input id="ledNote" placeholder="বিবরণ (যেমন: দোকান ভাড়া, করিমের বাকি)"><input id="ledDate" type="date">
+<button class="btn" onclick="addLedger()">হিসাবে যোগ করুন</button>
+<button class="btn btn2" onclick="exportLedger()">⬇️ হিসাব CSV Download</button>
+<div id="ledgerList"></div><h3>অর্ডারসমূহ</h3><div id="adminOrders"></div><h3>স্টক কম / নেই</h3><div id="lowStock"></div><h3>Delivery Settings</h3><label>Delivery charge (৳)<input id="delCharge" type="number"></label><label>Free delivery above (৳)<input id="freeAbove" type="number"></label><button class="btn" onclick="saveSettings()">Settings Save করুন</button>
 <div id="adminBody">
 <button class="btn btn2" onclick="hide('adminModal')">🛒 Shop দেখুন</button>
 <h3>Authorized Admin Email</h3>
@@ -83,7 +88,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}header{padding-top:
 <img id="ppreview" class="pimg" style="display:none" alt="পণ্যের ছবি">
 <label style="font-weight:700">📸 পণ্যের ছবি তুলুন — নাম auto বসবে (edit করা যাবে)<input id="pphoto" type="file" accept="image/*" capture="environment" onchange="photoChosen(event)"></label>
 <input id="pname" placeholder="পণ্যের নাম (ছবি থেকে auto আসবে, edit করা যাবে)" oninput="nameAutoFilled=false"><div id="nameSuggest" style="margin:2px 0 6px"></div><input id="pprice" type="number" placeholder="দাম (৳)">
-<input id="punit" placeholder="পরিমাণ (যেমন: ১ কেজি)"><input id="pemoji" placeholder="Emoji (যেমন: 🍚)">
+<input id="pcost" type="number" placeholder="কেনা দাম (৳) — লাভের হিসাবের জন্য"><input id="punit" placeholder="পরিমাণ (যেমন: ১ কেজি)"><input id="pemoji" placeholder="Emoji (যেমন: 🍚)">
 <select id="pcat"></select>
 <button class="btn" onclick="addProduct()">যোগ করুন</button>
 <h3>সব পণ্য</h3><div id="adminList"></div>
@@ -148,12 +153,33 @@ function saveSettings(){settings.deliveryCharge=+document.getElementById('delCha
 function setOrderStatus(id,st){const o=getOrders();const x=o.find(y=>y.id===id);if(x){x.status=st;saveOrders(o);renderAdmin()}}
 function orderItemsText(o){if(o.items)return o.items.map(i=>i.emoji+' '+i.name+' × '+i.n).join(', ');return Object.entries(o.cart||{}).map(([id,n])=>{const p=products.find(x=>x.id==id);return (p?p.name:id)+' × '+n}).join(', ')}
 function openMyOrders(){const mine=getOrders().filter(o=>session&&(o.email===session.email||o.mob===session.mob));document.getElementById('myOrdersList').innerHTML=mine.length?mine.slice().reverse().map(o=>'<div class="admin-item"><b>৳'+o.total+'</b> — '+(o.status==='delivered'?'✅ Delivered':'⏳ Pending')+'<br>'+orderItemsText(o)+'<br><span class="unit">'+new Date(o.at).toLocaleString()+'<br>'+o.addr+'</span></div>').join(''):'<p>এখনো কোনো অর্ডার নেই</p>';show('myOrdersModal')}
-function renderAdmin(){renderAdminEmails();const orders=getOrders();const sales=orders.filter(o=>o.status==='delivered').reduce((a,o)=>a+(+o.total||0),0);const pending=orders.filter(o=>o.status!=='delivered').length;
+function getLedger(){try{return JSON.parse(localStorage.getItem('apon_ledger')||'[]')}catch(e){return[]}}
+function saveLedger(a){localStorage.setItem('apon_ledger',JSON.stringify(a))}
+function addLedger(){const amt=+document.getElementById('ledAmount').value;if(!amt||amt<=0)return alert('টাকার পরিমাণ লিখুন');const a=getLedger();a.push({id:Date.now(),type:document.getElementById('ledType').value,amount:amt,note:document.getElementById('ledNote').value.trim(),date:document.getElementById('ledDate').value||new Date().toISOString().slice(0,10)});saveLedger(a);document.getElementById('ledAmount').value='';document.getElementById('ledNote').value='';renderLedger()}
+function delLedger(id){if(!confirm('এই হিসাব মুছে ফেলবেন?'))return;saveLedger(getLedger().filter(x=>x.id!==id));renderLedger()}
+const LED_LABEL={sale:'বিক্রি',purchase:'পণ্য কেনা',expense:'খরচ',due_out:'বাকি দিলাম',due_in:'বাকি পেলাম'};
+function renderLedger(){const el=document.getElementById('ledgerStats');if(!el)return;const d=document.getElementById('ledDate');if(d&&!d.value)d.value=new Date().toISOString().slice(0,10);
+const led=getLedger(),today=new Date().toISOString().slice(0,10),month=today.slice(0,7);
+const orders=getOrders().filter(o=>o.status==='delivered');
+const ordSales=orders.reduce((a,o)=>a+(+o.total||0),0);
+const ordCost=orders.reduce((a,o)=>a+(o.items||[]).reduce((b,i)=>{const pr=products.find(x=>x.id===i.id);return b+((pr&&pr.cost)?pr.cost*i.n:0)},0),0);
+const sum=(t,pred)=>led.filter(x=>x.type===t&&(!pred||pred(x))).reduce((a,x)=>a+x.amount,0);
+const salesToday=orders.filter(o=>(o.at||'').slice(0,10)===today).reduce((a,o)=>a+(+o.total||0),0)+sum('sale',x=>x.date===today);
+const salesMonth=orders.filter(o=>(o.at||'').slice(0,7)===month).reduce((a,o)=>a+(+o.total||0),0)+sum('sale',x=>x.date.slice(0,7)===month);
+const expMonth=sum('expense',x=>x.date.slice(0,7)===month),purMonth=sum('purchase',x=>x.date.slice(0,7)===month);
+const due=sum('due_out')-sum('due_in');
+const profit=(ordSales+sum('sale'))-ordCost-sum('expense');
+el.innerHTML='<div class="row"><span>আজকের বিক্রি</span><b>৳'+salesToday+'</b></div><div class="row"><span>এই মাসের বিক্রি</span><b>৳'+salesMonth+'</b></div><div class="row"><span>এই মাসে পণ্য কেনা</span><b>৳'+purMonth+'</b></div><div class="row"><span>এই মাসের খরচ</span><b>৳'+expMonth+'</b></div><div class="row"><span>মোট বাকি পাওনা</span><b>৳'+due+'</b></div><div class="row"><span>আনুমানিক লাভ (কেনা দাম বসানো পণ্যে)</span><b>৳'+profit+'</b></div>';
+document.getElementById('ledgerList').innerHTML=led.length?led.slice().reverse().slice(0,30).map(x=>'<div class="admin-item"><b>'+LED_LABEL[x.type]+' — ৳'+x.amount+'</b><br>'+escapeHtml(x.note||'')+'<br><span class="unit">'+x.date+'</span> <button onclick="delLedger('+x.id+')" style="background:#d33;color:#fff;border:0;border-radius:8px;padding:6px 10px;cursor:pointer;float:right">মুছুন</button></div>').join(''):'<p>এখনো কোনো হিসাব যোগ হয়নি</p>'}
+function exportLedger(){const rows=[['date','type','amount','note']].concat(getLedger().map(x=>[x.date,LED_LABEL[x.type],x.amount,'"'+String(x.note||'').replace(/"/g,'""')+'"']));const blob=new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='apon-hisab.csv';a.click()}
+
+function renderAdmin(){renderAdminEmails();renderLedger();const orders=getOrders();const sales=orders.filter(o=>o.status==='delivered').reduce((a,o)=>a+(+o.total||0),0);const pending=orders.filter(o=>o.status!=='delivered').length;
 document.getElementById('dashStats').innerHTML='<div class="row"><span>মোট অর্ডার</span><b>'+orders.length+'</b></div><div class="row"><span>Pending অর্ডার</span><b>'+pending+'</b></div><div class="row"><span>Delivered বিক্রি</span><b>৳'+sales+'</b></div><div class="row"><span>মোট পণ্য</span><b>'+products.length+'</b></div>';
 document.getElementById('adminOrders').innerHTML=orders.length?orders.slice().reverse().map(o=>'<div class="admin-item"><b>'+o.name+'</b> ('+o.mob+')<br>'+o.addr+'<br>'+orderItemsText(o)+'<br><b>৳'+o.total+'</b> — '+(o.status==='delivered'?'✅ Delivered':'⏳ Pending')+'<br><span class="unit">'+new Date(o.at).toLocaleString()+'</span><br>'+(o.status==='delivered'?'<button class="btn btn2" onclick="setOrderStatus('+o.id+',\'pending\')">Pending করুন</button>':'<button class="btn" onclick="setOrderStatus('+o.id+',\'delivered\')">Delivered করুন</button>')+'</div>').join(''):'<p>কোনো অর্ডার নেই</p>';
 const low=products.filter(p=>!p.stock);document.getElementById('lowStock').innerHTML=low.length?low.map(p=>'<div class="row"><span>'+p.emoji+' '+p.name+'</span><b style="color:#d33">স্টক নেই</b></div>').join(''):'<p>সব পণ্যে স্টক আছে</p>';
 document.getElementById('delCharge').value=settings.deliveryCharge;document.getElementById('freeAbove').value=settings.freeAbove;document.getElementById('adminList').innerHTML=products.map(p=>
 '<div class="admin-item"><b>'+p.emoji+' '+p.name+'</b> ('+p.cat+')<br>দাম ৳<input type="number" value="'+p.price+'" style="width:110px;display:inline-block" onchange="editPrice('+p.id+',this.value)"> '+
+' কেনা ৳<input type="number" value="'+(p.cost||0)+'" style="width:90px;display:inline-block" onchange="editCost('+p.id+',this.value)"> '+
 '<label><input type="checkbox" style="width:auto" '+(p.stock?'checked':'')+' onchange="toggleStock('+p.id+')"> স্টক আছে</label> '+
 '<button onclick="delProduct('+p.id+')" style="background:#d33;color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer">মুছুন</button></div>').join('')}
 let pendingImg='',scanner=null;
@@ -190,7 +216,7 @@ async function startScan(){
 async function stopScan(){try{if(scanner){await scanner.stop();scanner.clear()}}catch(e){}scanner=null;document.getElementById('scanBox').style.display='none';document.getElementById('stopScanBtn').style.display='none'}
 
 let nameAutoFilled=false;
-const BN_LABELS={potato:'আলু',onion:'পেঁয়াজ',tomato:'টমেটো',rice:'চাল',egg:'ডিম',eggs:'ডিম','milk bottle':'দুধ',milk:'দুধ','cooking oil bottle':'তেল','biscuit packet':'বিস্কুট',biscuit:'বিস্কুট',soap:'সাবান',shampoo:'শ্যাম্পু',lentils:'ডাল',flour:'আটা',sugar:'চিনি',salt:'লবণ',tea:'চা',fish:'মাছ',chicken:'মুরগি',banana:'কলা',apple:'আপেল',orange:'কমলা',lemon:'লেবু',cucumber:'শসা',carrot:'গাজর',cabbage:'বাঁধাকপি',cauliflower:'ফুলকপি',eggplant:'বেগুন',brinjal:'বেগুন','green chili':'কাঁচা মরিচ',garlic:'রসুন',ginger:'আদা',bread:'পাউরুটি',noodles:'নুডলস',detergent:'ডিটারজেন্ট',broccoli:'ব্রকলি',mushroom:'মাশরুম','bell pepper':'ক্যাপসিকাম',pineapple:'আনারস',strawberry:'স্ট্রবেরি',corn:'ভুট্টা',squash:'কুমড়া',zucchini:'ঝিঙা',fig:'ডুমুর',pomegranate:'ডালিম',meat:'মাংস',yogurt:'দই',cheese:'পনির',butter:'মাখন',honey:'মধু',coffee:'কফি','toothpaste':'টুথপেস্ট',toothbrush:'টুথব্রাশ',tissue:'টিস্যু',water:'পানি',juice:'জুস',chocolate:'চকলেট',candy:'ক্যান্ডি',peanut:'বাদাম',cashew:'কাজু বাদাম',almond:'কাঠবাদাম',dates:'খেজুর',mango:'আম',grapes:'আঙুর',watermelon:'তরমুজ',papaya:'পেঁপে',guava:'পেয়ারা',jackfruit:'কাঁঠাল',coconut:'নারকেল',pumpkin:'কুমড়া',spinach:'পালং শাক',okra:'ঢেঁড়স','bitter gourd':'করলা','bottle gourd':'লাউ'};
+const BN_LABELS={potato:'আলু',onion:'পেঁয়াজ',tomato:'টমেটো',rice:'চাল',egg:'ডিম',eggs:'ডিম','milk bottle':'দুধ',milk:'দুধ','cooking oil bottle':'তেল','biscuit packet':'বিস্কুট',biscuit:'বিস্কুট',soap:'সাবান',shampoo:'শ্যাম্পু',lentils:'ডাল',flour:'আটা',sugar:'চিনি',salt:'লবণ',tea:'চা',fish:'মাছ',chicken:'মুরগি',banana:'কলা',apple:'আপেল',orange:'কমলা',lemon:'লেবু',cucumber:'শসা',carrot:'গাজর',cabbage:'বাঁধাকপি',cauliflower:'ফুলকপি',eggplant:'বেগুন',brinjal:'বেগুন','green chili':'কাঁচা মরিচ',garlic:'রসুন',ginger:'আদা',turmeric:'হলুদ','turmeric root':'হলুদ','dried chili':'শুকনো মরিচ',chili:'মরিচ',bread:'পাউরুটি',noodles:'নুডলস',detergent:'ডিটারজেন্ট',broccoli:'ব্রকলি',mushroom:'মাশরুম','bell pepper':'ক্যাপসিকাম',pineapple:'আনারস',strawberry:'স্ট্রবেরি',corn:'ভুট্টা',squash:'কুমড়া',zucchini:'ঝিঙা',fig:'ডুমুর',pomegranate:'ডালিম',meat:'মাংস',yogurt:'দই',cheese:'পনির',butter:'মাখন',honey:'মধু',coffee:'কফি','toothpaste':'টুথপেস্ট',toothbrush:'টুথব্রাশ',tissue:'টিস্যু',water:'পানি',juice:'জুস',chocolate:'চকলেট',candy:'ক্যান্ডি',peanut:'বাদাম',cashew:'কাজু বাদাম',almond:'কাঠবাদাম',dates:'খেজুর',mango:'আম',grapes:'আঙুর',watermelon:'তরমুজ',papaya:'পেঁপে',guava:'পেয়ারা',jackfruit:'কাঁঠাল',coconut:'নারকেল',pumpkin:'কুমড়া',spinach:'পালং শাক',okra:'ঢেঁড়স','bitter gourd':'করলা','bottle gourd':'লাউ'};
 function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector('script[src="'+src+'"]'))return res();const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
 function setAutoName(name,source){
  const el=document.getElementById('pname');
@@ -263,7 +289,7 @@ async function autoNameFromPhoto(file,img){
    scanMsg('🔎 আরেকভাবে চিনছি… (model download হতে সময় লাগতে পারে)');
    const preds=await clipNames(file);
    suggestions=suggestions.concat(preds.slice(0,4).map(x=>x.name));
-   if(preds.length&&preds[0].prob>=0.18){setAutoName(preds[0].name,'ছবি চিনে');showNameSuggestions(suggestions);return}
+   if(preds.length&&preds[0].prob>=0.18){const pair=[preds[0].name,preds[1]?preds[1].name:''];if(pair.includes('আদা')&&pair.includes('হলুদ')&&(preds[0].prob-(preds[1]?preds[1].prob:0))<0.08){showNameSuggestions(['আদা','হলুদ']);scanMsg('ℹ️ আদা আর হলুদ দেখতে কাছাকাছি লাগছে — নিশ্চিত হতে পারলাম না। নিচের নামে tap করুন অথবা নিজে লিখুন।');return}setAutoName(preds[0].name,'ছবি চিনে');showNameSuggestions(suggestions);return}
  }catch(e){}
  showNameSuggestions(suggestions);
  scanMsg('ℹ️ ছবি থেকে নাম নিশ্চিত হতে পারলাম না — সম্ভাব্য নাম থাকলে tap করুন, নাহলে নাম নিজে লিখুন (edit করা যাবে)।');
@@ -276,10 +302,11 @@ function photoChosen(ev){
 function addProduct(){const name=document.getElementById('pname').value.trim(),price=+document.getElementById('pprice').value;
 if(!name||!price)return alert('নাম ও দাম দিন');
 const barcode=document.getElementById('pbarcode').value.replace(/\D/g,'');
-const data={name,price,unit:document.getElementById('punit').value||'১টি',emoji:document.getElementById('pemoji').value||'🛒',cat:document.getElementById('pcat').value,stock:true,barcode,img:pendingImg};
+const data={name,price,cost:+document.getElementById('pcost').value||0,unit:document.getElementById('punit').value||'১টি',emoji:document.getElementById('pemoji').value||'🛒',cat:document.getElementById('pcat').value,stock:true,barcode,img:pendingImg};
 const old=barcode?products.find(x=>x.barcode===barcode):null;
 if(old)Object.assign(old,data);else products.push(Object.assign({id:Date.now()},data));
 save();render();renderAdmin();setPreview('');document.getElementById('pbarcode').value='';document.getElementById('pname').value='';nameAutoFilled=false;showNameSuggestions([]);scanMsg('');alert(old?'আপডেট হয়েছে':'যোগ হয়েছে')}
+function editCost(id,v){const p=products.find(x=>x.id===id);p.cost=+v||0;save()}
 function editPrice(id,v){const p=products.find(x=>x.id===id);p.price=+v||p.price;save();render()}
 function toggleStock(id){const p=products.find(x=>x.id===id);p.stock=!p.stock;save();render()}
 function delProduct(id){if(confirm('মুছে ফেলবেন?')){products=products.filter(x=>x.id!==id);save();render();renderAdmin()}}
