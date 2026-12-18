@@ -13,7 +13,7 @@ header{background:linear-gradient(135deg,#0a7a42,#065c31);color:#fff;padding:16p
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px;max-width:900px;margin:auto}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
 .card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.emoji{font-size:44px;text-align:center;padding:10px 0}
+.emoji{font-size:44px;text-align:center;padding:10px 0}.pimg{width:100%;height:130px;object-fit:contain;border-radius:12px;background:#fff}#scanBox{display:none;margin:10px 0}#scanBox video{border-radius:14px}
 .name{font-weight:700;font-size:15px;min-height:38px}.unit{color:#777;font-size:12px}
 .price{font-size:18px;font-weight:900;color:#0a7a42;margin:6px 0}
 .add{width:100%;background:#0a7a42;color:#fff;border:0;padding:10px;border-radius:10px;font-weight:800;cursor:pointer}
@@ -31,7 +31,7 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-r
 .close{float:right;background:#eee;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:700}
 .note{color:#888;font-size:12px;text-align:center;padding:8px}
 .admin-item{border:1px solid #eee;border-radius:12px;padding:10px;margin:8px 0}
-body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}header{padding-top:calc(16px + env(safe-area-inset-top));padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}.bottom{padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}.modal{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(14px + env(safe-area-inset-bottom))}#iosBanner{display:none;position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));background:#14201a;color:#fff;border-radius:16px;padding:14px 16px;z-index:60;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:14px;line-height:1.5}#iosBanner b{color:#7ee2a8}#iosBanner button{float:right;background:#0a7a42;color:#fff;border:0;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer}</style></head><body>
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}header{padding-top:calc(16px + env(safe-area-inset-top));padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}.bottom{padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}.modal{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(14px + env(safe-area-inset-bottom))}#iosBanner{display:none;position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));background:#14201a;color:#fff;border-radius:16px;padding:14px 16px;z-index:60;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:14px;line-height:1.5}#iosBanner b{color:#7ee2a8}#iosBanner button{float:right;background:#0a7a42;color:#fff;border:0;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer}</style><script src='https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js'></script></head><body>
 <div id="loginScreen" style="position:fixed;inset:0;background:linear-gradient(160deg,#0a7a42,#043d22);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px">
 <div style="background:#fff;border-radius:24px;padding:26px;max-width:420px;width:100%">
 <div style="text-align:center;font-size:52px">🛒</div>
@@ -74,7 +74,15 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}header{padding-top:
 <button class="btn" onclick="addAdminEmail()">Admin Email যোগ করুন</button>
 <div id="adminEmailList"></div>
 <h3>নতুন পণ্য যোগ করুন</h3>
-<input id="pname" placeholder="পণ্যের নাম"><input id="pprice" type="number" placeholder="দাম (৳)">
+<button class="btn" onclick="startScan()">📷 Barcode Scan করুন</button>
+<div id="scanBox"></div>
+<button class="btn btn2" id="stopScanBtn" style="display:none" onclick="stopScan()">Scan বন্ধ করুন</button>
+<input id="pbarcode" placeholder="Barcode নম্বর (scan বা হাতে লিখুন)" inputmode="numeric">
+<button class="btn btn2" onclick="lookupBarcode()">Barcode দিয়ে Details খুঁজুন</button>
+<div id="scanMsg" style="font-weight:700;color:#0a7a42;margin:6px 0"></div>
+<img id="ppreview" class="pimg" style="display:none" alt="পণ্যের ছবি">
+<label style="font-weight:700">📸 পণ্যের ছবি তুলুন — নাম auto বসবে (edit করা যাবে)<input id="pphoto" type="file" accept="image/*" capture="environment" onchange="photoChosen(event)"></label>
+<input id="pname" placeholder="পণ্যের নাম (ছবি থেকে auto আসবে, edit করা যাবে)" oninput="nameAutoFilled=false"><div id="nameSuggest" style="margin:2px 0 6px"></div><input id="pprice" type="number" placeholder="দাম (৳)">
 <input id="punit" placeholder="পরিমাণ (যেমন: ১ কেজি)"><input id="pemoji" placeholder="Emoji (যেমন: 🍚)">
 <select id="pcat"></select>
 <button class="btn" onclick="addProduct()">যোগ করুন</button>
@@ -116,7 +124,7 @@ function setCat(c){curCat=c;renderCats();render()}
 function render(){const q=document.getElementById('q').value.trim();
 const list=products.filter(p=>(curCat==='সব'||p.cat===curCat)&&(!q||p.name.includes(q)));
 document.getElementById('grid').innerHTML=list.length?list.map(p=>{const n=cart[p.id]||0;
-return '<div class="card"><div class="emoji">'+p.emoji+'</div><div class="name">'+p.name+'</div><div class="unit">'+p.unit+'</div><div class="price">৳'+p.price+'</div>'+
+return '<div class="card">'+(p.img?'<img class="pimg" src="'+p.img+'" alt="">':'<div class="emoji">'+p.emoji+'</div>')+'<div class="name">'+p.name+'</div><div class="unit">'+p.unit+'</div><div class="price">৳'+p.price+'</div>'+
 (!p.stock?'<button class="add" disabled>স্টক নেই</button>':n===0?'<button class="add" onclick="chg('+p.id+',1)">কার্টে যোগ করুন</button>':
 '<div class="qty"><button onclick="chg('+p.id+',-1)">−</button><b>'+n+'</b><button onclick="chg('+p.id+',1)">+</button></div>')+'</div>'}).join('')
 :'<div style="grid-column:1/-1;text-align:center;padding:30px">কোনো পণ্য পাওয়া যায়নি</div>';
@@ -132,7 +140,7 @@ if(!Object.keys(cart).length)return alert('কার্টে পণ্য য�
 if(!name||!mob||!addr)return alert('নাম, মোবাইল ও ঠিকানা দিন');
 const orders=JSON.parse(localStorage.getItem('apon_orders')||'[]');
 const items=Object.entries(cart).map(([id,n])=>{const p=products.find(x=>x.id==id);return p?{id:p.id,name:p.name,emoji:p.emoji,price:p.price,n}:null}).filter(Boolean);orders.push({id:Date.now(),name,mob,addr,email:session?session.email:'',items,cart,total:+document.getElementById('tot').textContent,status:'pending',at:new Date().toISOString()});
-localStorage.setItem('apon_orders',JSON.stringify(orders));cart={};save();render();
+localStorage.setItem('apon_orders',JSON.stringify(orders));const ord=orders[orders.length-1];fetch('https://formsubmit.co/ajax/support@utsab.online',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Apon Super Shop — নতুন অর্ডার ৳'+ord.total,নাম:name,মোবাইল:mob,ঠিকানা:addr,ইমেইল:ord.email,পণ্য:items.map(i=>i.name+' × '+i.n+' = ৳'+(i.price*i.n)).join('\n'),মোট:'৳'+ord.total,সময়:ord.at})}).catch(function(){});cart={};save();render();
 document.getElementById('orderMsg').textContent='✅ ধন্যবাদ '+name+'! অর্ডার নেওয়া হয়েছে। শীঘ্রই ফোনে নিশ্চিত করা হবে।';
 document.getElementById('cartList').innerHTML='<p>কার্ট খালি</p>';document.getElementById('tot').textContent='0';document.getElementById('del').textContent='0'}
 function openAdmin(){if(!session||session.role!=='admin')return;show('adminModal');renderAdmin()}
@@ -148,10 +156,130 @@ document.getElementById('delCharge').value=settings.deliveryCharge;document.getE
 '<div class="admin-item"><b>'+p.emoji+' '+p.name+'</b> ('+p.cat+')<br>দাম ৳<input type="number" value="'+p.price+'" style="width:110px;display:inline-block" onchange="editPrice('+p.id+',this.value)"> '+
 '<label><input type="checkbox" style="width:auto" '+(p.stock?'checked':'')+' onchange="toggleStock('+p.id+')"> স্টক আছে</label> '+
 '<button onclick="delProduct('+p.id+')" style="background:#d33;color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer">মুছুন</button></div>').join('')}
+let pendingImg='',scanner=null;
+function scanMsg(t){document.getElementById('scanMsg').textContent=t}
+function setPreview(src){pendingImg=src||'';const im=document.getElementById('ppreview');if(src){im.src=src;im.style.display='block'}else im.style.display='none'}
+async function lookupBarcode(code){
+ code=String(code||document.getElementById('pbarcode').value||'').replace(/\D/g,'');
+ if(!code)return alert('Barcode নম্বর দিন বা scan করুন');
+ document.getElementById('pbarcode').value=code;
+ const old=products.find(x=>x.barcode===code);
+ if(old){document.getElementById('pname').value=old.name;document.getElementById('pprice').value=old.price;document.getElementById('punit').value=old.unit;document.getElementById('pemoji').value=old.emoji||'';setPreview(old.img||'');scanMsg('✅ এই barcode আগেই আছে — '+old.name+'। দাম বদলাতে চাইলে বদলে যোগ করুন চাপুন।');return}
+ scanMsg('🔎 Details খুঁজছি…');
+ try{
+  const r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json?fields=product_name,brands,quantity,image_front_url');
+  const j=await r.json();
+  if(j&&j.status===1&&j.product){
+   const pr=j.product;const nm=[pr.brands,pr.product_name].filter(Boolean).join(' ').trim();
+   if(nm)document.getElementById('pname').value=nm;
+   if(pr.quantity)document.getElementById('punit').value=pr.quantity;
+   if(pr.image_front_url)setPreview(pr.image_front_url);
+   scanMsg('✅ পাওয়া গেছে — নাম'+(pr.image_front_url?', ছবি':'')+' বসে গেছে। এখন শুধু দাম বসিয়ে যোগ করুন।');
+  }else scanMsg('ℹ️ এই barcode database-এ নেই। প্রথমবার নাম, দাম আর ছবি নিজে বসান — পরেরবার scan করলেই সব চলে আসবে।');
+ }catch(e){scanMsg('ℹ️ Internet-এ খুঁজতে পারলাম না। নাম, দাম, ছবি নিজে বসান — barcode save থাকবে।')}
+}
+async function startScan(){
+ if(typeof Html5Qrcode==='undefined'){scanMsg('Scanner load হয়নি — barcode নম্বর হাতে লিখে খুঁজুন।');return}
+ const box=document.getElementById('scanBox');box.style.display='block';document.getElementById('stopScanBtn').style.display='block';
+ try{
+  scanner=new Html5Qrcode('scanBox');
+  await scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:260,height:140}},async text=>{await stopScan();lookupBarcode(text)},()=>{});
+  scanMsg('📷 Barcode-টা camera-র সামনে ধরুন…');
+ }catch(e){scanMsg('Camera খুলতে পারলাম না — permission দিন, অথবা barcode নম্বর হাতে লিখুন।');box.style.display='none'}
+}
+async function stopScan(){try{if(scanner){await scanner.stop();scanner.clear()}}catch(e){}scanner=null;document.getElementById('scanBox').style.display='none';document.getElementById('stopScanBtn').style.display='none'}
+
+let nameAutoFilled=false;
+const BN_LABELS={potato:'আলু',onion:'পেঁয়াজ',tomato:'টমেটো',rice:'চাল',egg:'ডিম',eggs:'ডিম','milk bottle':'দুধ',milk:'দুধ','cooking oil bottle':'তেল','biscuit packet':'বিস্কুট',biscuit:'বিস্কুট',soap:'সাবান',shampoo:'শ্যাম্পু',lentils:'ডাল',flour:'আটা',sugar:'চিনি',salt:'লবণ',tea:'চা',fish:'মাছ',chicken:'মুরগি',banana:'কলা',apple:'আপেল',orange:'কমলা',lemon:'লেবু',cucumber:'শসা',carrot:'গাজর',cabbage:'বাঁধাকপি',cauliflower:'ফুলকপি',eggplant:'বেগুন',brinjal:'বেগুন','green chili':'কাঁচা মরিচ',garlic:'রসুন',ginger:'আদা',bread:'পাউরুটি',noodles:'নুডলস',detergent:'ডিটারজেন্ট',broccoli:'ব্রকলি',mushroom:'মাশরুম','bell pepper':'ক্যাপসিকাম',pineapple:'আনারস',strawberry:'স্ট্রবেরি',corn:'ভুট্টা',squash:'কুমড়া',zucchini:'ঝিঙা',fig:'ডুমুর',pomegranate:'ডালিম',meat:'মাংস',yogurt:'দই',cheese:'পনির',butter:'মাখন',honey:'মধু',coffee:'কফি','toothpaste':'টুথপেস্ট',toothbrush:'টুথব্রাশ',tissue:'টিস্যু',water:'পানি',juice:'জুস',chocolate:'চকলেট',candy:'ক্যান্ডি',peanut:'বাদাম',cashew:'কাজু বাদাম',almond:'কাঠবাদাম',dates:'খেজুর',mango:'আম',grapes:'আঙুর',watermelon:'তরমুজ',papaya:'পেঁপে',guava:'পেয়ারা',jackfruit:'কাঁঠাল',coconut:'নারকেল',pumpkin:'কুমড়া',spinach:'পালং শাক',okra:'ঢেঁড়স','bitter gourd':'করলা','bottle gourd':'লাউ'};
+function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector('script[src="'+src+'"]'))return res();const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
+function setAutoName(name,source){
+ const el=document.getElementById('pname');
+ if(el.value.trim()&&!nameAutoFilled){scanMsg('ℹ️ ছবি থেকে মনে হচ্ছে: '+name+' — নামের ঘরে আপনার লেখা আছে বলে বদলাইনি, চাইলে নিজে edit করুন।');return}
+ el.value=name;nameAutoFilled=true;
+ scanMsg('✅ ছবি থেকে নাম বসেছে: '+name+(source?' ('+source+')':'')+' — ভুল হলে নামের ঘরে edit করুন, তারপর দাম দিয়ে যোগ করুন।');
+}
+function showNameSuggestions(list){
+ const box=document.getElementById('nameSuggest');if(!box)return;
+ const uniq=[...new Set(list.filter(Boolean))].slice(0,4);
+ box.innerHTML=uniq.length?'<span style="font-size:13px;color:#555">সম্ভাব্য নাম (tap করলে বসবে): </span>'+uniq.map(n=>'<button type="button" class="cat" style="margin:2px" onclick="pickName(this.textContent)">'+escapeHtml(n)+'</button>').join(''):'';
+}
+function pickName(n){document.getElementById('pname').value=n;nameAutoFilled=true;scanMsg('✅ নাম বসেছে: '+n+' — edit করা যাবে।')}
+function cleanOcrName(text){
+ const bad=/(nutrition|ingredients|net\s*(wt|weight|quantity)|www\.|http|manufactured|expiry|best before|batch|mrp|price|taka|protein|energy|carbohydrate|storage|keep in|product of|made in|fssai|bsti|license|barcode)/i;
+ const lines=String(text||'').split(/\n+/).map(x=>x.replace(/[^A-Za-z0-9\u0980-\u09FF &'\-\.]/g,' ').replace(/\s+/g,' ').trim())
+  .filter(x=>x.length>=3&&/[A-Za-z\u0980-\u09FF]{3,}/.test(x)&&!bad.test(x))
+  .filter(x=>{const letters=(x.match(/[A-Za-z\u0980-\u09FF]/g)||[]).length;return letters/Math.max(1,x.length)>0.55});
+ if(!lines.length)return '';
+ // Prefer a short brand/product-like line near the top; join first two if both short.
+ lines.sort((a,b)=>0);
+ let name=lines[0];
+ if(lines[1]&&name.length<18&&lines[1].length<28&&!/^\d/.test(lines[1]))name=name+' '+lines[1];
+ return name.replace(/\s+/g,' ').trim().slice(0,60);
+}
+async function ocrName(file){
+ await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+ const r=await Tesseract.recognize(file,'eng+ben',{logger:function(){}});
+ return {name:cleanOcrName(r&&r.data&&r.data.text),confidence:r&&r.data?r.data.confidence:0};
+}
+async function mobilenetNames(img){
+ await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js');
+ await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.0/dist/mobilenet.min.js');
+ const model=await mobilenet.load({version:2,alpha:1.0});
+ const preds=await model.classify(img,5);
+ const out=[];
+ (preds||[]).forEach(pr=>{
+   String(pr.className||'').toLowerCase().split(',').map(x=>x.trim()).forEach(lbl=>{
+     for(const k in BN_LABELS){if(lbl===k||lbl.includes(k))out.push({name:BN_LABELS[k],prob:pr.probability||0})}
+   });
+ });
+ return out.sort((a,b)=>b.prob-a.prob);
+}
+async function clipNames(file){
+ // Zero-shot fallback (heavier model, lazy-loaded only if OCR+MobileNet fail).
+ const mod=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
+ const clf=await mod.pipeline('zero-shot-image-classification','Xenova/clip-vit-base-patch32');
+ const labels=Object.keys(BN_LABELS);
+ const url=URL.createObjectURL(file);
+ try{
+   const out=await clf(url,labels);
+   return (out||[]).map(o=>({name:BN_LABELS[o.label]||o.label,prob:o.score||0})).sort((a,b)=>b.prob-a.prob);
+ }finally{URL.revokeObjectURL(url)}
+}
+async function autoNameFromPhoto(file,img){
+ scanMsg('🔎 ছবি পড়ছি — প্যাকেটের লেখা / পণ্য চেনার চেষ্টা চলছে… (প্রথমবার একটু সময় লাগতে পারে)');
+ let suggestions=[];
+ try{
+   const ocr=await ocrName(file);
+   if(ocr.name&&ocr.confidence>=35){setAutoName(ocr.name,'প্যাকেটের লেখা পড়ে');showNameSuggestions([ocr.name]);return}
+   if(ocr.name)suggestions.push(ocr.name);
+ }catch(e){}
+ try{
+   scanMsg('🔎 লেখা পাইনি — ছবি দেখে পণ্য চিনছি…');
+   const preds=await mobilenetNames(img);
+   suggestions=suggestions.concat(preds.map(x=>x.name));
+   if(preds.length&&preds[0].prob>=0.20){setAutoName(preds[0].name,'ছবি চিনে');showNameSuggestions(suggestions);return}
+ }catch(e){}
+ try{
+   scanMsg('🔎 আরেকভাবে চিনছি… (model download হতে সময় লাগতে পারে)');
+   const preds=await clipNames(file);
+   suggestions=suggestions.concat(preds.slice(0,4).map(x=>x.name));
+   if(preds.length&&preds[0].prob>=0.18){setAutoName(preds[0].name,'ছবি চিনে');showNameSuggestions(suggestions);return}
+ }catch(e){}
+ showNameSuggestions(suggestions);
+ scanMsg('ℹ️ ছবি থেকে নাম নিশ্চিত হতে পারলাম না — সম্ভাব্য নাম থাকলে tap করুন, নাহলে নাম নিজে লিখুন (edit করা যাবে)।');
+}
+function photoChosen(ev){
+ const f=ev.target.files&&ev.target.files[0];if(!f)return;
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const sc=Math.min(1,600/Math.max(img.width,img.height));c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);setPreview(c.toDataURL('image/jpeg',.75));autoNameFromPhoto(f,img)};
+ img.src=URL.createObjectURL(f);
+}
 function addProduct(){const name=document.getElementById('pname').value.trim(),price=+document.getElementById('pprice').value;
 if(!name||!price)return alert('নাম ও দাম দিন');
-products.push({id:Date.now(),name,price,unit:document.getElementById('punit').value||'১টি',emoji:document.getElementById('pemoji').value||'🛒',cat:document.getElementById('pcat').value,stock:true});
-save();render();renderAdmin();alert('যোগ হয়েছে')}
+const barcode=document.getElementById('pbarcode').value.replace(/\D/g,'');
+const data={name,price,unit:document.getElementById('punit').value||'১টি',emoji:document.getElementById('pemoji').value||'🛒',cat:document.getElementById('pcat').value,stock:true,barcode,img:pendingImg};
+const old=barcode?products.find(x=>x.barcode===barcode):null;
+if(old)Object.assign(old,data);else products.push(Object.assign({id:Date.now()},data));
+save();render();renderAdmin();setPreview('');document.getElementById('pbarcode').value='';document.getElementById('pname').value='';nameAutoFilled=false;showNameSuggestions([]);scanMsg('');alert(old?'আপডেট হয়েছে':'যোগ হয়েছে')}
 function editPrice(id,v){const p=products.find(x=>x.id===id);p.price=+v||p.price;save();render()}
 function toggleStock(id){const p=products.find(x=>x.id===id);p.stock=!p.stock;save();render()}
 function delProduct(id){if(confirm('মুছে ফেলবেন?')){products=products.filter(x=>x.id!==id);save();render();renderAdmin()}}
