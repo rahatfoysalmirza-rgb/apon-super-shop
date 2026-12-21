@@ -1,5 +1,5 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Apon Super Shop v2026-12-21.1 audit-links -->
+<!-- Apon Super Shop v2026-12-21.2 voice-player -->
 <title>Apon Super Shop — বাসায় বাসায় গ্রোসারি ডেলিভারি</title>
 <meta name="theme-color" content="#0a7a42"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Apon Super Shop"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="manifest" href='data:application/manifest+json,{"name":"Apon Super Shop","short_name":"Apon Shop","start_url":".","display":"standalone","background_color":"%23ffffff","theme_color":"%230a7a42","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%230a7a42%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2755%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3EA%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>
@@ -31,7 +31,7 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-r
 .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}.row.clickable{cursor:pointer}.row.clickable:active{background:#e8f3ec}.row.clickable span:after{content:' ›';color:#0a7a42;font-weight:900}.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.stattile{background:#e8f3ec;border:0;border-radius:14px;padding:14px;text-align:left;cursor:pointer;font-size:15px}.stattile b{display:block;font-size:24px;color:#0a7a42}.quicknav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.quicknav button{flex:1;min-width:100px;background:#e8f3ec;border:0;border-radius:999px;padding:10px 6px;font-weight:800;cursor:pointer}
 .close{float:right;background:#eee;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:700}
 .note{color:#888;font-size:12px;text-align:center;padding:8px}
-.admin-item{border:1px solid #eee;border-radius:12px;padding:10px;margin:8px 0}
+.admin-item{border:1px solid #eee;border-radius:12px;padding:10px;margin:8px 0}.voicebox{margin:10px 0;background:#fff7e6;border:2px solid #f5a623;border-radius:16px;padding:14px}.voicebox h4{margin:0 0 8px;font-size:18px}.bigplay{width:100%;background:#f5a623;color:#14201a;border:0;border-radius:14px;padding:16px;font-size:20px;font-weight:900;cursor:pointer}.bigplay:active{transform:scale(.98)}.voicetranscript{background:#fff;border-radius:10px;padding:10px;margin-top:10px;font-size:16px;line-height:1.5}.voicebox audio{width:100%;margin-top:10px;height:44px}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}header{padding-top:calc(16px + env(safe-area-inset-top));padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}.bottom{padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}.modal{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(14px + env(safe-area-inset-bottom))}#iosBanner{display:none;position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));background:#14201a;color:#fff;border-radius:16px;padding:14px 16px;z-index:60;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:14px;line-height:1.5}#iosBanner b{color:#7ee2a8}.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.key{background:#e8f3ec;border:0;border-radius:16px;padding:18px 0;font-size:28px;font-weight:900;cursor:pointer;color:#14201a}.key:active{background:#0a7a42;color:#fff}.key.small{font-size:17px}.mobdisplay{font-size:30px;font-weight:900;letter-spacing:2px;text-align:center;background:#f4f8f5;border:2px solid #0a7a42;border-radius:14px;padding:14px 8px;min-height:64px;word-break:break-all}.switchlink{background:none;border:0;color:#0a7a42;font-weight:800;font-size:15px;cursor:pointer;width:100%;padding:12px 0 0;text-decoration:underline}#loginScreen{overflow:auto}#iosBanner button{float:right;background:#0a7a42;color:#fff;border:0;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer}</style><script src='https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js'></script></head><body>
 <div id="loginScreen" style="position:fixed;inset:0;background:linear-gradient(160deg,#0a7a42,#043d22);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px">
 <div style="background:#fff;border-radius:24px;padding:26px;max-width:420px;width:100%">
@@ -77,7 +77,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}header{padding-top:
 <p style="color:#666;font-size:13px">লিখতে না পারলে ভয়েসে বলুন — যেমন: “২ কেজি চাল, ১ লিটার তেল”। সর্বোচ্চ ৬০ সেকেন্ড।</p>
 <button class="btn" type="button" id="voiceBtn" onclick="toggleVoice()">🎤 ভয়েস Record করুন</button>
 <div id="voiceMsg" style="margin:6px 0;font-weight:700;color:#0a7a42"></div>
-<audio id="voicePlayer" controls style="display:none;width:100%"></audio>
+<div class="voicebox" id="voicePreview" style="display:none"><h4>🎤 আপনার ভয়েস</h4><button type="button" class="bigplay" data-play-for="voicePlayer" onclick="toggleVoicePlay('voicePlayer',this)">▶️ শুনে দেখুন</button><audio class="voice-audio" id="voicePlayer" controls></audio></div>
 <textarea id="voiceText" rows="2" placeholder="ভয়েস থেকে লেখা এখানে আসবে (edit করা যাবে)" style="width:100%;box-sizing:border-box"></textarea>
 <button class="btn btn2" type="button" id="voiceDelBtn" style="display:none" onclick="clearVoice()">🗑️ ভয়েস মুছুন</button>
 <button class="btn btn2" type="button" onclick="shareLocation()">📍 আমার Instant Location Share করুন</button>
@@ -224,7 +224,7 @@ async function toggleVoice(){
   const blob=new Blob(voiceChunks,{type:voiceRec.mimeType||'audio/webm'});
   if(blob.size>1500000){voiceMsg('⚠️ ভয়েস বড় হয়ে গেছে, ছোট করে আবার বলুন');return}
   const r=new FileReader();r.onload=function(){pendingVoice={dataUrl:r.result,mime:blob.type,dur:Math.round((Date.now()-voiceStart)/1000)};
-   const pl=document.getElementById('voicePlayer');pl.src=r.result;pl.style.display='block';
+   const pl=document.getElementById('voicePlayer');pl.src=r.result;document.getElementById('voicePreview').style.display='block';
    document.getElementById('voiceDelBtn').style.display='block';
    voiceMsg('✅ ভয়েস ready — শুনে দেখুন, তারপর অর্ডার করুন')};r.readAsDataURL(blob)};
  voiceStart=Date.now();voiceRec.start();startSTT();
@@ -232,10 +232,13 @@ async function toggleVoice(){
  voiceMsg('🔴 Record হচ্ছে… বলুন');
  voiceTimer=setTimeout(()=>{if(voiceRec&&voiceRec.state==='recording')voiceRec.stop()},60000);
 }
-function clearVoice(){pendingVoice=null;document.getElementById('voicePlayer').style.display='none';document.getElementById('voiceDelBtn').style.display='none';document.getElementById('voiceText').value='';voiceMsg('')}
-function voiceHtml(o){if(!o.voice&&!o.voiceText)return '';let h='<div style="margin-top:6px"><b>🎤 ভয়েস অর্ডার</b>';
- if(o.voiceText)h+='<br>'+escapeHtml(o.voiceText);
- if(o.voice&&o.voice.dataUrl)h+='<br><audio controls src="'+o.voice.dataUrl+'" style="width:100%"></audio>';
+function clearVoice(){pendingVoice=null;const vp=document.getElementById('voicePreview');if(vp)vp.style.display='none';document.getElementById('voicePlayer').pause();document.getElementById('voiceDelBtn').style.display='none';document.getElementById('voiceText').value='';voiceMsg('')}
+function toggleVoicePlay(id,btn){const a=document.getElementById(id);if(!a)return;document.querySelectorAll('audio.voice-audio').forEach(x=>{if(x!==a){x.pause();const b=document.querySelector('[data-play-for="'+x.id+'"]');if(b)b.textContent='▶️ ভয়েস অর্ডার শুনুন'}});if(a.paused){a.play();btn.textContent='⏸️ থামান'}else{a.pause();btn.textContent='▶️ ভয়েস অর্ডার শুনুন'}a.onended=function(){btn.textContent='▶️ আবার শুনুন'}}
+function voiceHtml(o){const hasAudio=o.voice&&o.voice.dataUrl;if(!hasAudio&&!o.voiceText&&!(o.voice&&o.voice.note))return '';const aid='va-'+o.id;let h='<div class="voicebox"><h4>🎤 ভয়েস অর্ডার'+(o.voice&&o.voice.dur?' ('+o.voice.dur+' সেকেন্ড)':'')+'</h4>';
+ if(hasAudio)h+='<button type="button" class="bigplay" data-play-for="'+aid+'" onclick="toggleVoicePlay(\''+aid+'\',this)">▶️ ভয়েস অর্ডার শুনুন</button><audio class="voice-audio" id="'+aid+'" controls preload="metadata" src="'+o.voice.dataUrl+'"></audio>';
+ else h+='<p style="margin:0;font-weight:700">🔇 এই order-এর audio এই ফোনে নেই — নিচের লেখা দেখুন, অথবা customer-কে ফোন করুন।</p>';
+ if(o.voiceText)h+='<div class="voicetranscript"><b>📝 ভয়েসে যা বলেছে:</b><br>'+escapeHtml(o.voiceText)+'</div>';
+ else if(hasAudio)h+='<div class="voicetranscript">📝 লেখা হয়নি — উপরের বড় বাটনে tap করে শুনুন।</div>';
  return h+'</div>'}
 
 function placeOrder(){const name=document.getElementById('cname').value.trim(),mob=document.getElementById('cmobile').value.trim(),addr=document.getElementById('caddr').value.trim();
@@ -250,7 +253,7 @@ function openAdmin(){if(!session||session.role!=='admin')return;show('adminModal
 function saveSettings(){settings.deliveryCharge=+document.getElementById('delCharge').value||0;settings.freeAbove=+document.getElementById('freeAbove').value||0;localStorage.setItem('apon_settings',JSON.stringify(settings));alert('Save হয়েছে')}
 function setOrderStatus(id,st){const o=getOrders();const x=o.find(y=>y.id===id);if(x){x.status=st;saveOrders(o);backendPost({action:'updateOrder',id:id,status:st});renderAdmin()}}
 function orderItemsText(o){if(o.items)return o.items.map(i=>i.emoji+' '+escapeHtml(i.name)+' × '+i.n).join(', ');return Object.entries(o.cart||{}).map(([id,n])=>{const p=products.find(x=>x.id==id);return escapeHtml(p?p.name:id)+' × '+n}).join(', ')}
-function openMyOrders(){const mine=getOrders().filter(o=>session&&((session.email&&o.email===session.email)||o.mob===session.mob));document.getElementById('myOrdersList').innerHTML=mine.length?mine.slice().reverse().map(o=>'<div class="admin-item"><b>৳'+o.total+'</b> — '+(o.status==='delivered'?'✅ Delivered':'⏳ Pending')+'<br>'+orderItemsText(o)+voiceHtml(o)+locHtml(o,false)+'<br><span class="unit">'+new Date(o.at).toLocaleString()+'<br>'+o.addr+'</span></div>').join(''):'<p>এখনো কোনো অর্ডার নেই</p>';show('myOrdersModal')}
+function openMyOrders(){const mine=getOrders().filter(o=>session&&((session.email&&o.email===session.email)||o.mob===session.mob));document.getElementById('myOrdersList').innerHTML=mine.length?mine.slice().reverse().map(o=>'<div class="admin-item"><b>৳'+o.total+'</b> — '+(o.status==='delivered'?'✅ Delivered':'⏳ Pending')+'<br>'+orderItemsText(o)+voiceHtml(o)+locHtml(o,false)+'<br><span class="unit">'+new Date(o.at).toLocaleString()+'<br>'+escapeHtml(o.addr)+'</span></div>').join(''):'<p>এখনো কোনো অর্ডার নেই</p>';show('myOrdersModal')}
 function getLedger(){try{return JSON.parse(localStorage.getItem('apon_ledger')||'[]')}catch(e){return[]}}
 function saveLedger(a){localStorage.setItem('apon_ledger',JSON.stringify(a))}
 function addLedger(){const amt=+document.getElementById('ledAmount').value;if(!amt||amt<=0)return alert('টাকার পরিমাণ লিখুন');const a=getLedger();a.push({id:Date.now(),type:document.getElementById('ledType').value,amount:amt,note:document.getElementById('ledNote').value.trim(),date:document.getElementById('ledDate').value||new Date().toISOString().slice(0,10)});saveLedger(a);document.getElementById('ledAmount').value='';document.getElementById('ledNote').value='';renderLedger()}
