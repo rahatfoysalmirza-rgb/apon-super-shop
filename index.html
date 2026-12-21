@@ -1,5 +1,5 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Apon Super Shop v2026-12-20.6 admin-ui -->
+<!-- Apon Super Shop v2026-12-21.1 audit-links -->
 <title>Apon Super Shop — বাসায় বাসায় গ্রোসারি ডেলিভারি</title>
 <meta name="theme-color" content="#0a7a42"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Apon Super Shop"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="manifest" href='data:application/manifest+json,{"name":"Apon Super Shop","short_name":"Apon Shop","start_url":".","display":"standalone","background_color":"%23ffffff","theme_color":"%230a7a42","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%230a7a42%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2755%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3EA%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>
@@ -28,7 +28,7 @@ header{background:linear-gradient(135deg,#0a7a42,#065c31);color:#fff;padding:16p
 input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
 .btn{width:100%;background:#0a7a42;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer;margin-top:10px}
 .btn2{background:#eef3f0;color:#14201a}
-.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}.row.clickable{cursor:pointer}.row.clickable:active{background:#e8f3ec}.row.clickable span:after{content:' ›';color:#0a7a42;font-weight:900}.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.stattile{background:#e8f3ec;border:0;border-radius:14px;padding:14px;text-align:left;cursor:pointer;font-size:15px}.stattile b{display:block;font-size:24px;color:#0a7a42}.quicknav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.quicknav button{flex:1;min-width:100px;background:#e8f3ec;border:0;border-radius:999px;padding:10px 6px;font-weight:800;cursor:pointer}
 .close{float:right;background:#eee;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:700}
 .note{color:#888;font-size:12px;text-align:center;padding:8px}
 .admin-item{border:1px solid #eee;border-radius:12px;padding:10px;margin:8px 0}
@@ -62,7 +62,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}header{padding-top:
 <div class="grid" id="grid"></div>
 <div class="note">নমুনা পণ্য ও দাম — Admin panel থেকে বদলানো যাবে</div>
 <nav class="bottom">
-<button id="homeBtn" onclick="window.scrollTo(0,0)">🏠<br>হোম</button>
+<button id="homeBtn" onclick="closeModals();window.scrollTo({top:0,behavior:'smooth'})">🏠<br>হোম</button>
 <button id="cartBtn" onclick="openCart()">🛒<br>কার্ট (<span id="cc">0</span>)</button>
 <button id="myOrdersBtn" onclick="openMyOrders()">📦<br>আমার অর্ডার</button><button id="adminBtn" onclick="openAdmin()">⚙️<br>Dashboard</button>
 </nav>
@@ -85,15 +85,15 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}header{padding-top:
 <button class="btn" onclick="placeOrder()">অর্ডার করুন</button>
 <div id="orderMsg" style="margin-top:10px;font-weight:700;color:#0a7a42"></div></div></div>
 <div class="modal" id="adminModal"><div class="sheet"><button class="close" onclick="hide('adminModal')">✕</button>
-<h2>দোকানদার Dashboard</h2><div id="dashStats"></div><h3 id="ledgerHeading">📒 দোকানের হিসাব</h3><div id="ledgerStats"></div>
+<h2>দোকানদার Dashboard</h2><div class="quicknav"><button onclick="openAdminSection('ordersHeading')">📦 অর্ডার</button><button onclick="openAdminSection('productsHeading')">➕ পণ্য</button><button onclick="openAdminSection('ledgerHeading')">📒 হিসাব</button><button onclick="openAdminSection('deliveryHeading')">⚙️ সেটিংস</button></div><div id="dashStats"></div><p style="color:#666;font-size:13px">সংখ্যায় tap করলেই সেই জায়গায় যাবে।</p><h3 id="ledgerHeading">📒 দোকানের হিসাব</h3><div id="ledgerStats"></div>
 <select id="ledType"><option value="sale">বিক্রি (নগদ)</option><option value="purchase">পণ্য কেনা</option><option value="expense">খরচ (ভাড়া/পরিবহন/অন্যান্য)</option><option value="due_out">বাকি দিলাম</option><option value="due_in">বাকি পেলাম</option></select>
 <input id="ledAmount" type="number" placeholder="টাকার পরিমাণ (৳)"><input id="ledNote" placeholder="বিবরণ (যেমন: দোকান ভাড়া, করিমের বাকি)"><input id="ledDate" type="date">
 <button class="btn" onclick="addLedger()">হিসাবে যোগ করুন</button>
 <button class="btn btn2" onclick="exportLedger()">⬇️ হিসাব CSV Download</button>
-<div id="ledgerList"></div><h3>🌐 Backend (সব ফোনের order)</h3><label>Apps Script Web App URL<input id="backendUrl" placeholder="https://script.google.com/macros/s/.../exec"></label><button class="btn" onclick="saveBackendUrl()">Backend Save + Sync</button><button class="btn btn2" onclick="syncOrdersFromBackend()">🔄 Order Sync করুন</button><h3 id="ordersHeading">অর্ডারসমূহ</h3><div id="adminOrders"></div><h3>স্টক কম / নেই</h3><div id="lowStock"></div><h3>Delivery Settings</h3><label>Delivery charge (৳)<input id="delCharge" type="number"></label><label>Free delivery above (৳)<input id="freeAbove" type="number"></label><button class="btn" onclick="saveSettings()">Settings Save করুন</button>
+<div id="ledgerList"></div><h3 id="backendHeading">🌐 Backend (সব ফোনের order)</h3><label>Apps Script Web App URL<input id="backendUrl" placeholder="https://script.google.com/macros/s/.../exec"></label><button class="btn" onclick="saveBackendUrl()">Backend Save + Sync</button><button class="btn btn2" onclick="syncOrdersFromBackend()">🔄 Order Sync করুন</button><h3 id="ordersHeading">অর্ডারসমূহ</h3><div id="adminOrders"></div><h3 id="lowStockHeading">স্টক কম / নেই</h3><div id="lowStock"></div><h3 id="deliveryHeading">Delivery Settings</h3><label>Delivery charge (৳)<input id="delCharge" type="number"></label><label>Free delivery above (৳)<input id="freeAbove" type="number"></label><button class="btn" onclick="saveSettings()">Settings Save করুন</button>
 <div id="adminBody">
 <button class="btn btn2" onclick="hide('adminModal')">🛒 Shop দেখুন</button>
-<h3>Authorized Admin Email</h3>
+<h3 id="adminEmailHeading">Authorized Admin Email</h3>
 <p style="color:#666;font-size:13px;margin:4px 0">এই email গুলো দিয়ে login করলেই automatic Admin হিসেবে ঢুকবে।</p>
 <input id="adminEmailInput" type="email" placeholder="নতুন admin email">
 <button class="btn" onclick="addAdminEmail()">Admin Email যোগ করুন</button>
@@ -113,7 +113,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}header{padding-top:
 <input id="pcost" type="number" placeholder="কেনা দাম (৳) — লাভের হিসাবের জন্য"><input id="punit" placeholder="পরিমাণ (যেমন: ১ কেজি)"><input id="pemoji" placeholder="Emoji (যেমন: 🍚)">
 <select id="pcat"></select>
 <button class="btn" onclick="addProduct()">যোগ করুন</button>
-<h3>সব পণ্য</h3><div id="adminList"></div>
+<h3 id="allProductsHeading">সব পণ্য</h3><div id="adminList"></div>
 <button class="btn btn2" onclick="resetData()">নমুনা ডাটায় ফিরুন</button>
 </div></div></div>
 <div class="modal" id="myOrdersModal"><div class="sheet"><button class="close" onclick="hide('myOrdersModal')">✕</button><h2>আমার অর্ডার</h2><div id="myOrdersList"></div></div></div>
@@ -146,10 +146,11 @@ const APON_BACKEND_URL='https://script.google.com/macros/s/AKfycbw6xO5G4_4I4KVXY
 function backendUrl(){return localStorage.getItem('apon_backend_url')||APON_BACKEND_URL}
 function backendPost(payload){const u=backendUrl();if(!u)return Promise.resolve(false);return fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).then(r=>r.json()).catch(()=>false)}
 function orderForBackend(o){const c=Object.assign({},o);if(c.voice&&c.voice.dataUrl&&c.voice.dataUrl.length>200000){c.voice={text:c.voiceText||'',note:'voice too large for sheet'} }return c}
-async function syncOrdersFromBackend(){const u=backendUrl();if(!u)return;try{const r=await fetch(u+'?action=orders');const d=await r.json();if(d&&d.orders){const local=getOrders();const map={};local.forEach(o=>map[o.id]=o);d.orders.forEach(o=>{map[o.id]=Object.assign({},map[o.id]||{},o)});saveOrders(Object.values(map).sort((a,b)=>a.id-b.id));render();if(typeof renderAdmin==='function')renderAdmin();}}catch(e){}}
+async function syncOrdersFromBackend(){const u=backendUrl();if(!u)return;try{const r=await fetch(u+'?action=orders');const d=await r.json();if(d&&d.orders){const local=getOrders();const map={};local.forEach(o=>map[o.id]=o);d.orders.forEach(o=>{map[o.id]=Object.assign({},map[o.id]||{},o)});saveOrders(Object.values(map).sort((a,b)=>a.id-b.id));render();if(document.getElementById('adminModal'))renderAdmin();renderAdminHome();}}catch(e){}}
 function saveBackendUrl(){const v=document.getElementById('backendUrl').value.trim();localStorage.setItem('apon_backend_url',v);alert(v?'Backend save হয়েছে, order sync হচ্ছে':'Backend মুছে ফেলা হয়েছে');syncOrdersFromBackend()}
 
 function save(){localStorage.setItem('apon_products',JSON.stringify(products));localStorage.setItem('apon_cart',JSON.stringify(cart))}
+function closeModals(){document.querySelectorAll('.modal').forEach(m=>m.style.display='none')}
 function hide(id){document.getElementById(id).style.display='none'}
 function show(id){document.getElementById(id).style.display='block'}
 function renderCats(){document.getElementById('cats').innerHTML=CATS.map(c=>'<button class="cat'+(c===curCat?' on':'')+'" onclick="setCat(\''+c+'\')">'+c+'</button>').join('');
@@ -158,19 +159,20 @@ function setCat(c){curCat=c;renderCats();render()}
 function render(){const q=document.getElementById('q').value.trim();
 const list=products.filter(p=>(curCat==='সব'||p.cat===curCat)&&(!q||p.name.includes(q)));
 document.getElementById('grid').innerHTML=list.length?list.map(p=>{const n=cart[p.id]||0;
-return '<div class="card">'+(p.img?'<img class="pimg" src="'+p.img+'" alt="">':'<div class="emoji">'+p.emoji+'</div>')+'<div class="name">'+p.name+'</div><div class="unit">'+p.unit+'</div><div class="price">৳'+p.price+'</div>'+
+return '<div class="card">'+(p.img?'<img class="pimg" src="'+escapeHtml(p.img)+'" alt="">':'<div class="emoji">'+p.emoji+'</div>')+'<div class="name">'+p.name+'</div><div class="unit">'+p.unit+'</div><div class="price">৳'+p.price+'</div>'+
 (isAdmin()?'<button class="add" onclick="openAdminSection(\'productsHeading\')">'+(p.stock?'✅ স্টক আছে — Manage':'❌ স্টক নেই — Manage')+'</button>':!p.stock?'<button class="add" disabled>স্টক নেই</button>':n===0?'<button class="add" onclick="chg('+p.id+',1)">কার্টে যোগ করুন</button>':
 '<div class="qty"><button onclick="chg('+p.id+',-1)">−</button><b>'+n+'</b><button onclick="chg('+p.id+',1)">+</button></div>')+'</div>'}).join('')
 :'<div style="grid-column:1/-1;text-align:center;padding:30px">কোনো পণ্য পাওয়া যায়নি</div>';
 document.getElementById('cc').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
 function isAdmin(){return typeof session!=='undefined'&&session&&session.role==='admin'}
-function renderAdminHome(){const el=document.getElementById('adminHomeStats');if(!el||!isAdmin())return;const o=getOrders();el.textContent='Pending অর্ডার: '+o.filter(x=>x.status!=='delivered').length+' • মোট অর্ডার: '+o.length+' • পণ্য: '+products.length+' • স্টক নেই: '+products.filter(x=>!x.stock).length}
-function openAdminSection(id){if(!isAdmin())return;openAdmin();setTimeout(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},80)}
+let orderFilter='all';function setOrderFilter(f){orderFilter=f;openAdminSection('ordersHeading');renderAdmin()}
+function renderAdminHome(){const el=document.getElementById('adminHomeStats');if(!el||!isAdmin())return;const o=getOrders();el.innerHTML='<div class="statgrid"><button class="stattile" onclick="setOrderFilter(\'pending\')">⏳ Pending অর্ডার<b>'+o.filter(x=>x.status!=='delivered').length+'</b></button><button class="stattile" onclick="setOrderFilter(\'all\')">📦 মোট অর্ডার<b>'+o.length+'</b></button><button class="stattile" onclick="openAdminSection(\'allProductsHeading\')">🛒 পণ্য<b>'+products.length+'</b></button><button class="stattile" onclick="openAdminSection(\'lowStockHeading\')">⚠️ স্টক নেই<b>'+products.filter(x=>!x.stock).length+'</b></button></div>'}
+function openAdminSection(id){if(!isAdmin())return;openAdmin();setTimeout(()=>{const el=document.getElementById(id),m=document.getElementById('adminModal');if(el&&m)m.scrollTo({top:Math.max(0,el.offsetTop-70),behavior:'smooth'});else if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},80)}
 function chg(id,d){if(isAdmin())return;cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();render()}
 document.getElementById('q').addEventListener('input',render);
 function openCart(){if(isAdmin())return;const items=Object.entries(cart).map(([id,n])=>({p:products.find(x=>x.id==id),n})).filter(x=>x.p);
 const sub=items.reduce((a,x)=>a+x.p.price*x.n,0);const del=items.length?(settings.freeAbove&&sub>=settings.freeAbove?0:settings.deliveryCharge):0;
-document.getElementById('cartList').innerHTML=items.length?items.map(x=>'<div class="row"><span>'+x.p.emoji+' '+x.p.name+' × '+x.n+'</span><b>৳'+(x.p.price*x.n)+'</b></div>').join(''):'<p>কার্ট খালি</p>';
+document.getElementById('cartList').innerHTML=items.length?items.map(x=>'<div class="row"><span>'+x.p.emoji+' '+escapeHtml(x.p.name)+'</span><span><button class="cat" onclick="chg('+x.p.id+',-1);openCart()">−</button> <b>'+x.n+'</b> <button class="cat" onclick="chg('+x.p.id+',1);openCart()">+</button> <b>৳'+(x.p.price*x.n)+'</b></span></div>').join(''):'<p>কার্ট খালি</p>';
 document.getElementById('del').textContent=del;document.getElementById('tot').textContent=sub+del;show('cartModal')}
 let pendingLoc=null;
 function mapsLink(loc){return loc?('https://www.google.com/maps?q='+loc.lat+','+loc.lng):''}
@@ -247,7 +249,7 @@ document.getElementById('cartList').innerHTML='<p>কার্ট খালি</
 function openAdmin(){if(!session||session.role!=='admin')return;show('adminModal');renderAdmin()}
 function saveSettings(){settings.deliveryCharge=+document.getElementById('delCharge').value||0;settings.freeAbove=+document.getElementById('freeAbove').value||0;localStorage.setItem('apon_settings',JSON.stringify(settings));alert('Save হয়েছে')}
 function setOrderStatus(id,st){const o=getOrders();const x=o.find(y=>y.id===id);if(x){x.status=st;saveOrders(o);backendPost({action:'updateOrder',id:id,status:st});renderAdmin()}}
-function orderItemsText(o){if(o.items)return o.items.map(i=>i.emoji+' '+i.name+' × '+i.n).join(', ');return Object.entries(o.cart||{}).map(([id,n])=>{const p=products.find(x=>x.id==id);return (p?p.name:id)+' × '+n}).join(', ')}
+function orderItemsText(o){if(o.items)return o.items.map(i=>i.emoji+' '+escapeHtml(i.name)+' × '+i.n).join(', ');return Object.entries(o.cart||{}).map(([id,n])=>{const p=products.find(x=>x.id==id);return escapeHtml(p?p.name:id)+' × '+n}).join(', ')}
 function openMyOrders(){const mine=getOrders().filter(o=>session&&((session.email&&o.email===session.email)||o.mob===session.mob));document.getElementById('myOrdersList').innerHTML=mine.length?mine.slice().reverse().map(o=>'<div class="admin-item"><b>৳'+o.total+'</b> — '+(o.status==='delivered'?'✅ Delivered':'⏳ Pending')+'<br>'+orderItemsText(o)+voiceHtml(o)+locHtml(o,false)+'<br><span class="unit">'+new Date(o.at).toLocaleString()+'<br>'+o.addr+'</span></div>').join(''):'<p>এখনো কোনো অর্ডার নেই</p>';show('myOrdersModal')}
 function getLedger(){try{return JSON.parse(localStorage.getItem('apon_ledger')||'[]')}catch(e){return[]}}
 function saveLedger(a){localStorage.setItem('apon_ledger',JSON.stringify(a))}
@@ -265,14 +267,14 @@ const salesMonth=orders.filter(o=>(o.at||'').slice(0,7)===month).reduce((a,o)=>a
 const expMonth=sum('expense',x=>x.date.slice(0,7)===month),purMonth=sum('purchase',x=>x.date.slice(0,7)===month);
 const due=sum('due_out')-sum('due_in');
 const profit=(ordSales+sum('sale'))-ordCost-sum('expense');
-el.innerHTML='<div class="row"><span>আজকের বিক্রি</span><b>৳'+salesToday+'</b></div><div class="row"><span>এই মাসের বিক্রি</span><b>৳'+salesMonth+'</b></div><div class="row"><span>এই মাসে পণ্য কেনা</span><b>৳'+purMonth+'</b></div><div class="row"><span>এই মাসের খরচ</span><b>৳'+expMonth+'</b></div><div class="row"><span>মোট বাকি পাওনা</span><b>৳'+due+'</b></div><div class="row"><span>আনুমানিক লাভ (কেনা দাম বসানো পণ্যে)</span><b>৳'+profit+'</b></div>';
+el.innerHTML='<div class="row clickable" onclick="setOrderFilter(\'delivered\')"><span>আজকের বিক্রি</span><b>৳'+salesToday+'</b></div><div class="row clickable" onclick="setOrderFilter(\'delivered\')"><span>এই মাসের বিক্রি</span><b>৳'+salesMonth+'</b></div><div class="row clickable" onclick="document.getElementById(\'ledgerList\').scrollIntoView({behavior:\'smooth\'})"><span>এই মাসে পণ্য কেনা</span><b>৳'+purMonth+'</b></div><div class="row clickable" onclick="document.getElementById(\'ledgerList\').scrollIntoView({behavior:\'smooth\'})"><span>এই মাসের খরচ</span><b>৳'+expMonth+'</b></div><div class="row clickable" onclick="document.getElementById(\'ledgerList\').scrollIntoView({behavior:\'smooth\'})"><span>মোট বাকি পাওনা</span><b>৳'+due+'</b></div><div class="row clickable" onclick="document.getElementById(\'ledgerList\').scrollIntoView({behavior:\'smooth\'})"><span>আনুমানিক লাভ (কেনা দাম বসানো পণ্যে)</span><b>৳'+profit+'</b></div>';
 document.getElementById('ledgerList').innerHTML=led.length?led.slice().reverse().slice(0,30).map(x=>'<div class="admin-item"><b>'+LED_LABEL[x.type]+' — ৳'+x.amount+'</b><br>'+escapeHtml(x.note||'')+'<br><span class="unit">'+x.date+'</span> <button onclick="delLedger('+x.id+')" style="background:#d33;color:#fff;border:0;border-radius:8px;padding:6px 10px;cursor:pointer;float:right">মুছুন</button></div>').join(''):'<p>এখনো কোনো হিসাব যোগ হয়নি</p>'}
 function exportLedger(){const rows=[['date','type','amount','note']].concat(getLedger().map(x=>[x.date,LED_LABEL[x.type],x.amount,'"'+String(x.note||'').replace(/"/g,'""')+'"']));const blob=new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='apon-hisab.csv';a.click()}
 
-function renderAdmin(){const bu=document.getElementById('backendUrl');if(bu&&!bu.value)bu.value=backendUrl();renderAdminEmails();renderLedger();const orders=getOrders();const sales=orders.filter(o=>o.status==='delivered').reduce((a,o)=>a+(+o.total||0),0);const pending=orders.filter(o=>o.status!=='delivered').length;
-document.getElementById('dashStats').innerHTML='<div class="row"><span>মোট অর্ডার</span><b>'+orders.length+'</b></div><div class="row"><span>Pending অর্ডার</span><b>'+pending+'</b></div><div class="row"><span>Delivered বিক্রি</span><b>৳'+sales+'</b></div><div class="row"><span>মোট পণ্য</span><b>'+products.length+'</b></div>';
-document.getElementById('adminOrders').innerHTML=orders.length?orders.slice().reverse().map(o=>'<div class="admin-item"><b>'+o.name+'</b> ('+o.mob+')<br>'+o.addr+'<br>'+orderItemsText(o)+voiceHtml(o)+locHtml(o,true)+'<br><b>৳'+o.total+'</b> — '+(o.status==='delivered'?'✅ Delivered':'⏳ Pending')+'<br><span class="unit">'+new Date(o.at).toLocaleString()+'</span><br>'+(o.status==='delivered'?'<button class="btn btn2" onclick="setOrderStatus('+o.id+',\'pending\')">Pending করুন</button>':'<button class="btn" onclick="setOrderStatus('+o.id+',\'delivered\')">Delivered করুন</button>')+'</div>').join(''):'<p>কোনো অর্ডার নেই</p>';
-const low=products.filter(p=>!p.stock);document.getElementById('lowStock').innerHTML=low.length?low.map(p=>'<div class="row"><span>'+p.emoji+' '+p.name+'</span><b style="color:#d33">স্টক নেই</b></div>').join(''):'<p>সব পণ্যে স্টক আছে</p>';
+function renderAdmin(){if(!document.getElementById('adminModal'))return;const bu=document.getElementById('backendUrl');if(bu&&!bu.value)bu.value=backendUrl();renderAdminEmails();renderLedger();const orders=getOrders();const sales=orders.filter(o=>o.status==='delivered').reduce((a,o)=>a+(+o.total||0),0);const pending=orders.filter(o=>o.status!=='delivered').length;
+document.getElementById('dashStats').innerHTML='<div class="row clickable" onclick="setOrderFilter(\'all\')"><span>মোট অর্ডার</span><b>'+orders.length+'</b></div><div class="row clickable" onclick="setOrderFilter(\'pending\')"><span>Pending অর্ডার</span><b>'+pending+'</b></div><div class="row clickable" onclick="setOrderFilter(\'delivered\')"><span>Delivered বিক্রি</span><b>৳'+sales+'</b></div><div class="row clickable" onclick="openAdminSection(\'allProductsHeading\')"><span>মোট পণ্য</span><b>'+products.length+'</b></div>';
+const shownOrders=orders.filter(o=>orderFilter==='all'||(orderFilter==='pending'?o.status!=='delivered':o.status==='delivered'));document.getElementById('adminOrders').innerHTML=(orderFilter!=='all'?'<p><b>'+(orderFilter==='pending'?'⏳ Pending':'✅ Delivered')+' অর্ডার দেখাচ্ছে</b> <button class="cat" onclick="setOrderFilter(\'all\')">সব দেখুন</button></p>':'')+(shownOrders.length?shownOrders.slice().reverse().map(o=>'<div class="admin-item"><b>'+escapeHtml(o.name)+'</b> ('+escapeHtml(o.mob)+')<br>'+escapeHtml(o.addr)+'<br>'+orderItemsText(o)+voiceHtml(o)+locHtml(o,true)+'<br><b>৳'+o.total+'</b> — '+(o.status==='delivered'?'✅ Delivered':'⏳ Pending')+'<br><span class="unit">'+new Date(o.at).toLocaleString()+'</span><br>'+(o.status==='delivered'?'<button class="btn btn2" onclick="setOrderStatus('+o.id+',\'pending\')">Pending করুন</button>':'<button class="btn" onclick="setOrderStatus('+o.id+',\'delivered\')">Delivered করুন</button>')+'</div>').join(''):'<p>কোনো অর্ডার নেই</p>');
+const low=products.filter(p=>!p.stock);document.getElementById('lowStock').innerHTML=low.length?low.map(p=>'<div class="row clickable" onclick="openAdminSection(\'allProductsHeading\')"><span>'+p.emoji+' '+escapeHtml(p.name)+'</span><b style="color:#d33">স্টক নেই</b></div>').join(''):'<p>সব পণ্যে স্টক আছে</p>';
 document.getElementById('delCharge').value=settings.deliveryCharge;document.getElementById('freeAbove').value=settings.freeAbove;document.getElementById('adminList').innerHTML=products.map(p=>
 '<div class="admin-item"><b>'+p.emoji+' '+p.name+'</b> ('+p.cat+')<br>দাম ৳<input type="number" value="'+p.price+'" style="width:110px;display:inline-block" onchange="editPrice('+p.id+',this.value)"> '+
 ' কেনা ৳<input type="number" value="'+(p.cost||0)+'" style="width:90px;display:inline-block" onchange="editCost('+p.id+',this.value)"> '+
@@ -402,9 +404,9 @@ const data={name,price,cost:+document.getElementById('pcost').value||0,unit:docu
 const old=barcode?products.find(x=>x.barcode===barcode):null;
 if(old)Object.assign(old,data);else products.push(Object.assign({id:Date.now()},data));
 save();render();renderAdmin();setPreview('');document.getElementById('pbarcode').value='';document.getElementById('pname').value='';nameAutoFilled=false;showNameSuggestions([]);scanMsg('');alert(old?'আপডেট হয়েছে':'যোগ হয়েছে')}
-function editCost(id,v){const p=products.find(x=>x.id===id);p.cost=+v||0;save()}
-function editPrice(id,v){const p=products.find(x=>x.id===id);p.price=+v||p.price;save();render()}
-function toggleStock(id){const p=products.find(x=>x.id===id);p.stock=!p.stock;save();render()}
+function editCost(id,v){const p=products.find(x=>x.id===id);if(!p)return;p.cost=+v||0;save()}
+function editPrice(id,v){const p=products.find(x=>x.id===id);if(!p)return;p.price=+v||p.price;save();render()}
+function toggleStock(id){const p=products.find(x=>x.id===id);if(!p)return;p.stock=!p.stock;save();render()}
 function delProduct(id){if(confirm('মুছে ফেলবেন?')){products=products.filter(x=>x.id!==id);save();render();renderAdmin()}}
 function resetData(){if(confirm('নমুনা ডাটায় ফিরবেন?')){products=JSON.parse(JSON.stringify(SAMPLE));save();render();renderAdmin()}}
 
@@ -455,7 +457,7 @@ document.getElementById('userLine').textContent=session.role==='admin'?'⚙️ A
 document.getElementById('adminBtn').style.display=session.role==='admin'?'':'none';document.getElementById('cartBtn').style.display=session.role==='admin'?'none':'';document.getElementById('adminHome').style.display=session.role==='admin'?'':'none';const hb=document.getElementById('homeBtn'),mo=document.getElementById('myOrdersBtn');if(session.role==='admin'){hb.innerHTML='🏠<br>হোম';hb.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});renderAdminHome()};mo.style.display='';mo.innerHTML='📦<br>অর্ডার';mo.onclick=function(){openAdminSection('ordersHeading')}}else{mo.style.display='';mo.innerHTML='📦<br>আমার অর্ডার';mo.onclick=openMyOrders}renderAdminHome();render();if(session.role!=='admin'){const am=document.getElementById('adminModal');if(am)am.remove()}
 document.getElementById('cname').value=session.name;document.getElementById('cmobile').value=session.mob}
 function logout(){session=null;localStorage.removeItem('apon_session');location.reload()}
-renderCats();render();
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.style.display='none'}));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModals()});renderCats();render();
 if(session)enterApp();
 if('serviceWorker' in navigator){const sw="self.addEventListener('fetch',e=>{})";navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw],{type:'text/javascript'}))).catch(()=>{})}
 </script><div id="iosBanner"><button onclick="dismissIos()">ঠিক আছে</button>📱 <b>iPhone-এ app হিসেবে বসান:</b><br>নিচের <b>Share</b> বাটনে (⬆️) চাপুন → <b>Add to Home Screen</b> → <b>Add</b>। তাহলেই home screen থেকে app-এর মতো খুলবে।</div>
