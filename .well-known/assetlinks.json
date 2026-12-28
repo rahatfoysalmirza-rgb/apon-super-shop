@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "shop.aponsuper.app",
+        "sha256_cert_fingerprints": ["5D:35:8D:19:29:E0:E3:A9:DB:72:A4:AE:16:96:D4:76:71:47:E6:E9:3A:F8:3B:FC:4F:63:8F:3A:75:B2:7A:BA"]
+      }
+    }]
