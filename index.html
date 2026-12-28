@@ -475,7 +475,7 @@ if(adminEmails.length<=1)return alert('অন্তত একজন admin থা
 if(!confirm(email+' admin থেকে মুছে ফেলবেন?'))return;
 adminEmails.splice(i,1);saveAdminEmails();renderAdminEmails()}
 let session=JSON.parse(localStorage.getItem('apon_session')||'null');
-if(session&&(session.email||session.mob)){session.email=normalizeEmail(session.email||'');session.role=(session.googleVerified&&session.googleExp&&session.googleExp>Date.now()/1000&&session.email&&isAdminEmail(session.email))?'admin':'customer';localStorage.setItem('apon_session',JSON.stringify(session))}else{session=null;localStorage.removeItem('apon_session')}
+if(session&&(session.email||session.mob)){session.email=normalizeEmail(session.email||'');const verifiedAdmin=session.googleVerified&&session.googleExp&&session.googleExp>Date.now()/1000&&session.email&&isAdminEmail(session.email);if(session.email&&isAdminEmail(session.email)&&!verifiedAdmin){session=null;localStorage.removeItem('apon_session')}else{session.role=verifiedAdmin?'admin':'customer';localStorage.setItem('apon_session',JSON.stringify(session))}}else{session=null;localStorage.removeItem('apon_session')}
 localStorage.removeItem('apon_admin_pass');
 let keyMob='01';
 function keyRender(){document.getElementById('mobDisplay').textContent=keyMob}
@@ -496,7 +496,7 @@ session={role:'admin',email,name:payload.name||email,mob:'',googleVerified:true,
 function initGoogleBtn(){const el=document.getElementById('googleBtn');if(!el||!window.google||!google.accounts||!google.accounts.id)return false;google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:handleGoogleCredential});google.accounts.id.renderButton(el,{theme:'outline',size:'large',text:'signin_with',shape:'pill',width:280});return true}
 (function(){let n=0;const t=setInterval(()=>{if(initGoogleBtn()||++n>40)clearInterval(t)},300)})();
 function enterApp(){document.getElementById('loginScreen').style.display='none';
-document.getElementById('userLine').textContent=session.role==='admin'?'⚙️ Admin — '+session.name:'👋 স্বাগতম, '+session.name;
+document.getElementById('userLine').textContent=session.role==='admin'?'⚙️ Admin':'👋 স্বাগতম, '+session.name;const isAdm=session.role==='admin';document.getElementById('cats').style.display=isAdm?'none':'';document.getElementById('grid').style.display=isAdm?'none':'';document.getElementById('q').style.display=isAdm?'none':'';const wa=document.getElementById('waFloat');if(wa)wa.style.display=isAdm?'none':'';
 document.getElementById('adminBtn').style.display=session.role==='admin'?'':'none';document.getElementById('cartBtn').style.display=session.role==='admin'?'none':'';document.getElementById('adminHome').style.display=session.role==='admin'?'':'none';const hb=document.getElementById('homeBtn'),mo=document.getElementById('myOrdersBtn');if(session.role==='admin'){hb.innerHTML='🏠<br>হোম';hb.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});renderAdminHome()};mo.style.display='';mo.innerHTML='📦<br>অর্ডার';mo.onclick=function(){openAdminSection('ordersHeading')}}else{mo.style.display='';mo.innerHTML='📦<br>আমার অর্ডার';mo.onclick=openMyOrders}renderAdminHome();render();if(session.role!=='admin'){const am=document.getElementById('adminModal');if(am)am.remove()}
 document.getElementById('cname').value=session.name;document.getElementById('cmobile').value=session.mob}
 function logout(){session=null;localStorage.removeItem('apon_session');location.reload()}
