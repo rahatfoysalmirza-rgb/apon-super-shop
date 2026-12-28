@@ -2,7 +2,7 @@
 <!-- Apon Super Shop v2026-12-21.4 admin-separate-views -->
 <title>Apon Super Shop — বাসায় বাসায় গ্রোসারি ডেলিভারি</title>
 <meta name="theme-color" content="#0a7a42"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Apon Super Shop"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-<link rel="manifest" href='data:application/manifest+json,{"name":"Apon Super Shop","short_name":"Apon Shop","start_url":".","display":"standalone","background_color":"%23ffffff","theme_color":"%230a7a42","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%230a7a42%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2755%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3EA%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>
+<link rel="manifest" href="/manifest.json">
 <style>
 *{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f4f8f5;color:#14201a;padding-bottom:76px}
 header{background:linear-gradient(135deg,#0a7a42,#065c31);color:#fff;padding:16px;position:sticky;top:0;z-index:5;box-shadow:0 4px 20px rgba(0,0,0,.15)}
@@ -502,7 +502,7 @@ document.getElementById('cname').value=session.name;document.getElementById('cmo
 function logout(){session=null;localStorage.removeItem('apon_session');location.reload()}
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.style.display='none'}));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModals()});renderCats();render();
 if(session)enterApp();
-if('serviceWorker' in navigator){const sw="self.addEventListener('fetch',e=>{})";navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw],{type:'text/javascript'}))).catch(()=>{})}
+if('serviceWorker' in navigator){const sw="self.addEventListener('fetch',e=>{})";navigator.serviceWorker.register('/sw.js').catch(()=>{})}
 </script><a id="waFloat" href="https://wa.me/8801716675332?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20Apon%20Super%20Shop%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener" aria-label="WhatsApp" style="position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:55;text-decoration:none">💬</a>
 <div id="iosBanner"><button onclick="dismissIos()">ঠিক আছে</button>📱 <b>iPhone-এ app হিসেবে বসান:</b><br>নিচের <b>Share</b> বাটনে (⬆️) চাপুন → <b>Add to Home Screen</b> → <b>Add</b>। তাহলেই home screen থেকে app-এর মতো খুলবে।</div>
 <script>
