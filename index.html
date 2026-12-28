@@ -368,20 +368,43 @@ function showNameSuggestions(list){
 }
 function pickName(n){document.getElementById('pname').value=n;nameAutoFilled=true;scanMsg('✅ নাম বসেছে: '+n+' — edit করা যাবে।')}
 function cleanOcrName(text){
+ const raw=String(text||'');
+ const low=raw.toLowerCase();
+ // Known Bangladeshi brands/products: packet text often reads badly, map what we can recognise.
+ const brands=[['fresh','ফ্রেশ'],['ফ্রেশ','ফ্রেশ'],['teer','তীর'],['rupchanda','রূপচাঁদা'],['pushti','পুষ্টি'],['pran','প্রাণ'],['aci','এসিআই'],['square','স্কয়ার'],['nestle','নেসলে'],['unilever','ইউনিলিভার'],['marico','ম্যারিকো'],['reckitt','রেকিট'],['dabur','ডাবর'],['cocacola','কোকাকোলা'],['coca cola','কোকাকোলা'],['pepsi','পেপসি'],['7up','সেভেন আপ'],['sprite','স্প্রাইট'],['fanta','ফান্টা'],['mojo','মোজো'],['aarong','আড়ং'],['milk vita','মিল্ক ভিটা'],['pran','প্রাণ']];
+ const products=[['soybean','সয়াবিন তেল'],['soya','সয়াবিন তেল'],['সয়াবিন','সয়াবিন তেল'],['mustard','সরিষার তেল'],['সরিষা','সরিষার তেল'],['sunflower','সূর্যমুখী তেল'],['cooking oil','তেল'],['তেল','তেল'],['rice','চাল'],['চাল','চাল'],['atta','আটা'],['আটা','আটা'],['flour','ময়দা'],['ময়দা','ময়দা'],['sugar','চিনি'],['চিনি','চিনি'],['salt','লবণ'],['লবণ','লবণ'],['lentil','ডাল'],['ডাল','ডাল'],['tea','চা পাতা'],['চা','চা পাতা'],['milk','দুধ'],['দুধ','দুধ'],['biscuit','বিস্কুট'],['বিস্কুট','বিস্কুট'],['soap','সাবান'],['সাবান','সাবান'],['shampoo','শ্যাম্পু'],['শ্যাম্পু','শ্যাম্পু'],['detergent','ডিটারজেন্ট'],['toothpaste','টুথপেস্ট'],['টুথপেস্ট','টুথপেস্ট'],['noodles','নুডলস'],['নুডলস','নুডলস'],['chocolate','চকলেট'],['চকলেট','চকলেট'],['turmeric','হলুদের গুঁড়া'],['হলুদ','হলুদের গুঁড়া'],['chili','মরিচের গুঁড়া'],['মরিচ','মরিচের গুঁড়া'],['coriander','ধনিয়ার গুঁড়া'],['ধনিয়া','ধনিয়ার গুঁড়া'],['cumin','জিরার গুঁড়া'],['জিরা','জিরার গুঁড়া'],['garam','গরম মসলা'],['মসলা','মসলা'],['egg','ডিম'],['ডিম','ডিম'],['honey','মধু'],['মধু','মধু'],['ghee','ঘি'],['ঘি','ঘি'],['semai','সেমাই'],['সেমাই','সেমাই'],['juice','জুস'],['জুস','জুস'],['water','পানি'],['পানি','পানি']];
+ let brand='',prod='';
+ for(const b of brands){if(low.includes(b[0])){brand=b[1];break}}
+ for(const pr of products){if(low.includes(pr[0])){prod=pr[1];break}}
+ if(prod)return (brand?brand+' ':'')+prod;
+ if(brand)return brand;
  const bad=/(nutrition|ingredients|net\s*(wt|weight|quantity)|www\.|http|manufactured|expiry|best before|batch|mrp|price|taka|protein|energy|carbohydrate|storage|keep in|product of|made in|fssai|bsti|license|barcode)/i;
- const lines=String(text||'').split(/\n+/).map(x=>x.replace(/[^A-Za-z0-9\u0980-\u09FF &'\-\.]/g,' ').replace(/\s+/g,' ').trim())
-  .filter(x=>x.length>=3&&/[A-Za-z\u0980-\u09FF]{3,}/.test(x)&&!bad.test(x))
-  .filter(x=>{const letters=(x.match(/[A-Za-z\u0980-\u09FF]/g)||[]).length;return letters/Math.max(1,x.length)>0.55});
+ const lines=raw.split(/\n+/).map(x=>x.replace(/[^A-Za-z0-9\u0980-\u09FF &'-\.]/g,' ').replace(/\s+/g,' ').trim())
+  .filter(x=>x.length>=4&&/[A-Za-z\u0980-\u09FF]{4,}/.test(x)&&!bad.test(x))
+  .filter(x=>{const toks=x.split(' ');const singles=toks.filter(t=>t.length<=1).length;const letters=(x.match(/[A-Za-z\u0980-\u09FF]/g)||[]).length;return singles/Math.max(1,toks.length)<=0.25&&letters/Math.max(1,x.length)>0.6});
  if(!lines.length)return '';
- // Prefer a short brand/product-like line near the top; join first two if both short.
- lines.sort((a,b)=>0);
  let name=lines[0];
- if(lines[1]&&name.length<18&&lines[1].length<28&&!/^\d/.test(lines[1]))name=name+' '+lines[1];
+ if(lines[1]&&name.length<16&&lines[1].length<24&&!/^\d/.test(lines[1]))name=name+' '+lines[1];
+ // Reject gibberish: too many one/two-letter fragments.
+ const toks=name.split(' ');if(toks.filter(t=>t.length<=2).length/Math.max(1,toks.length)>0.5)return '';
  return name.replace(/\s+/g,' ').trim().slice(0,60);
 }
-async function ocrName(file){
+async function ocrName(file,img){
  await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
- const r=await Tesseract.recognize(file,'eng+ben',{logger:function(){}});
+ let src=file;
+ try{
+  if(img&&img.width){
+   const c=document.createElement('canvas');
+   const cw=Math.round(img.width*0.82),ch=Math.round(img.height*0.82);
+   const sx=Math.round((img.width-cw)/2),sy=Math.round((img.height-ch)/2);
+   const scale=Math.min(2.2,1600/Math.max(cw,ch));
+   c.width=Math.round(cw*scale);c.height=Math.round(ch*scale);
+   const ctx=c.getContext('2d');ctx.filter='grayscale(1) contrast(1.35) brightness(1.05)';
+   ctx.drawImage(img,sx,sy,cw,ch,0,0,c.width,c.height);
+   src=c;
+  }
+ }catch(e){}
+ const r=await Tesseract.recognize(src,'eng+ben',{logger:function(){}});
  return {name:cleanOcrName(r&&r.data&&r.data.text),confidence:r&&r.data?r.data.confidence:0};
 }
 async function mobilenetNames(img){
@@ -412,8 +435,8 @@ async function autoNameFromPhoto(file,img){
  scanMsg('🔎 ছবি পড়ছি — প্যাকেটের লেখা / পণ্য চেনার চেষ্টা চলছে… (প্রথমবার একটু সময় লাগতে পারে)');
  let suggestions=[];
  try{
-   const ocr=await ocrName(file);
-   if(ocr.name&&ocr.confidence>=35){setAutoName(ocr.name,'প্যাকেটের লেখা পড়ে');showNameSuggestions([ocr.name]);return}
+   const ocr=await ocrName(file,img);
+   if(ocr.name&&ocr.confidence>=45){setAutoName(ocr.name,'প্যাকেটের লেখা পড়ে');showNameSuggestions([ocr.name]);return}
    if(ocr.name)suggestions.push(ocr.name);
  }catch(e){}
  try{
