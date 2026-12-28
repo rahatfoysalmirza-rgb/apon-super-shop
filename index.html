@@ -449,13 +449,13 @@ function toggleStock(id){const p=products.find(x=>x.id===id);if(!p)return;p.stoc
 function delProduct(id){if(confirm('মুছে ফেলবেন?')){products=products.filter(x=>x.id!==id);save();render();renderAdmin()}}
 function resetData(){if(confirm('নমুনা ডাটায় ফিরবেন?')){products=JSON.parse(JSON.stringify(SAMPLE));save();render();renderAdmin()}}
 
-const DEFAULT_ADMIN_EMAILS=['rahatfoysalmirza@gmail.com'];
+const DEFAULT_ADMIN_EMAILS=['rahatfoysalmirza@gmail.com','mdaponmirza88@gmail.com'];
 function normalizeEmail(e){return String(e||'').trim().toLowerCase()}
 function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)}
 let adminEmails;
 try{adminEmails=JSON.parse(localStorage.getItem('apon_admin_emails')||'null')}catch(e){adminEmails=null}
 if(!Array.isArray(adminEmails))adminEmails=[...DEFAULT_ADMIN_EMAILS];
-adminEmails=[...new Set(adminEmails.map(normalizeEmail).filter(validEmail))];
+adminEmails=[...new Set([...DEFAULT_ADMIN_EMAILS,...adminEmails].map(normalizeEmail).filter(validEmail))];
 if(!adminEmails.length)adminEmails=[...DEFAULT_ADMIN_EMAILS];
 localStorage.setItem('apon_admin_emails',JSON.stringify(adminEmails));
 function saveAdminEmails(){localStorage.setItem('apon_admin_emails',JSON.stringify(adminEmails))}
