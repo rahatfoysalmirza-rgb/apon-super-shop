@@ -389,6 +389,21 @@ function cleanOcrName(text){
  const toks=name.split(' ');if(toks.filter(t=>t.length<=2).length/Math.max(1,toks.length)>0.5)return '';
  return name.replace(/\s+/g,' ').trim().slice(0,60);
 }
+function intelligentSuggestions(text){
+ const low=String(text||'').toLowerCase();
+ const out=[];
+ const isOil=/oil|তেল|soybean|soya|mustard|সরিষা|সয়াবিন/.test(low);
+ if(isOil){
+   // Bangladesh cooking-oil market: most likely brands first.
+   ['ফ্রেশ সয়াবিন তেল','তীর সয়াবিন তেল','রূপচাঁদা সয়াবিন তেল','পুষ্টি সয়াবিন তেল'].forEach(n=>out.push(n));
+ }
+ if(/rice|চাল/.test(low))['মিনিকেট চাল','নাজিরশাইল চাল','বাসমতী চাল'].forEach(n=>out.push(n));
+ if(/milk|দুধ/.test(low))['আড়ং দুধ','মিল্ক ভিটা দুধ','প্রাণ দুধ'].forEach(n=>out.push(n));
+ if(/tea|চা/.test(low))['ইস্পাহানি মির্জাপুর চা','তাজা চা','সিলন চা'].forEach(n=>out.push(n));
+ if(/soap|সাবান/.test(low))['লাক্স সাবান','ডেটল সাবান','মেরিল সাবান'].forEach(n=>out.push(n));
+ if(/biscuit|বিস্কুট/.test(low))['প্রাণ বিস্কুট','অলিম্পিক বিস্কুট','হক বিস্কুট'].forEach(n=>out.push(n));
+ return out;
+}
 async function ocrName(file,img){
  await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
  let src=file;
@@ -405,7 +420,7 @@ async function ocrName(file,img){
   }
  }catch(e){}
  const r=await Tesseract.recognize(src,'eng+ben',{logger:function(){}});
- return {name:cleanOcrName(r&&r.data&&r.data.text),confidence:r&&r.data?r.data.confidence:0};
+ const txt=r&&r.data?r.data.text:'';return {name:cleanOcrName(txt),confidence:r&&r.data?r.data.confidence:0,suggestions:intelligentSuggestions(txt)};
 }
 async function mobilenetNames(img){
  await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js');
@@ -436,8 +451,11 @@ async function autoNameFromPhoto(file,img){
  let suggestions=[];
  try{
    const ocr=await ocrName(file,img);
-   if(ocr.name&&ocr.confidence>=45){setAutoName(ocr.name,'প্যাকেটের লেখা পড়ে');showNameSuggestions([ocr.name]);return}
+   const genericOil=ocr.name&&/(^| )তেল$/.test(ocr.name)&&!/ফ্রেশ|তীর|রূপচাঁদা|পুষ্টি/.test(ocr.name);
+   if(genericOil&&ocr.suggestions&&ocr.suggestions.length){showNameSuggestions(ocr.suggestions);scanMsg('ℹ️ এটা তেলের বোতল মনে হচ্ছে। বাংলাদেশে এই তেল সাধারণত ফ্রেশ, তীর, রূপচাঁদা বা পুষ্টি নামে আসে — যেটা ঠিক, সেটায় tap করুন।');return}
+   if(ocr.name&&ocr.confidence>=45){setAutoName(ocr.name,'প্যাকেটের লেখা পড়ে');showNameSuggestions([ocr.name].concat(ocr.suggestions||[]));return}
    if(ocr.name)suggestions.push(ocr.name);
+   if(ocr.suggestions)suggestions=suggestions.concat(ocr.suggestions);
  }catch(e){}
  try{
    scanMsg('🔎 লেখা পাইনি — ছবি দেখে পণ্য চিনছি…');
@@ -448,7 +466,7 @@ async function autoNameFromPhoto(file,img){
  try{
    scanMsg('🔎 আরেকভাবে চিনছি… (model download হতে সময় লাগতে পারে)');
    const preds=await clipNames(file);
-   suggestions=suggestions.concat(preds.slice(0,4).map(x=>x.name));
+   suggestions=suggestions.concat(preds.slice(0,4).map(x=>x.name));if(preds.length&&preds[0].name==='তেল')suggestions=['ফ্রেশ সয়াবিন তেল','তীর সয়াবিন তেল','রূপচাঁদা সয়াবিন তেল','পুষ্টি সয়াবিন তেল'].concat(suggestions);
    if(preds.length&&preds[0].prob>=0.18){const pair=[preds[0].name,preds[1]?preds[1].name:''];if(pair.includes('আদা')&&pair.includes('হলুদ')&&(preds[0].prob-(preds[1]?preds[1].prob:0))<0.08){showNameSuggestions(['আদা','হলুদ']);scanMsg('ℹ️ আদা আর হলুদ দেখতে কাছাকাছি লাগছে — নিশ্চিত হতে পারলাম না। নিচের নামে tap করুন অথবা নিজে লিখুন।');return}setAutoName(preds[0].name,'ছবি চিনে');showNameSuggestions(suggestions);return}
  }catch(e){}
  showNameSuggestions(suggestions);
